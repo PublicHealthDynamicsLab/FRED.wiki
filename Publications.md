@@ -8,7 +8,7 @@ Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton 
 
 **2015**
 
-Liu F, Enanoria WT, Zipprich J, Blumberg S, Harriman K, Ackley SF, Wheaton WD, Allpress JL, Porco TC. The role of vaccination coverage, individual behaviors, and the public health response in the control of measles epidemics: an agent-based simulation for California. BMC Public Health. 2015 May 1;15(1):447. [Epub ahead of print] PubMed PMID: [25928152.](http://www.ncbi.nlm.nih.gov/pubmed/25928152)
+Liu F, Enanoria WT, Zipprich J, Blumberg S, Harriman K, Ackley SF, Wheaton WD, Allpress JL, Porco TC. The role of vaccination coverage, individual behaviors, and the public health response in the control of measles epidemics: an agent-based simulation for California. BMC Public Health. 2015 May 1;15(1):447. [Epub ahead of print] PubMed PMID: [25928152](http://www.ncbi.nlm.nih.gov/pubmed/25928152).
 
 **2014**
 
@@ -16,7 +16,7 @@ Lukens S, DePasse J, Rosenfeld R, Ghedin E, Mochan E, Brown ST, Grefenstette J, 
 
 **2013**
 
-Kumar S, Grefenstette JJ, Galloway DD, Albert SM, and Burke DS. Policies to reduce influenza in the workplace: Impact assessments using an agent-based model. Am J Public Health, 2013 Aug;103(8):1406-11. doi: 10.2105/AJPH.2013.301269. Epub 2013 Jun 13. PubMed PMID: [23763426.](http://www.ncbi.nlm.nih.gov/pubmed/23763426) 
+Kumar S, Grefenstette JJ, Galloway DD, Albert SM, and Burke DS. Policies to reduce influenza in the workplace: Impact assessments using an agent-based model. Am J Public Health, 2013 Aug;103(8):1406-11. doi: 10.2105/AJPH.2013.301269. Epub 2013 Jun 13. PubMed PMID: [23763426](http://www.ncbi.nlm.nih.gov/pubmed/23763426). 
 
 Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton WD, Fyshe A, Galloway DD, Sriram A, Guclu H, Abraham T, Burke DS. FRED (A Framework for Reconstructing Epidemic Dynamics): An open-source software system for modeling infectious diseases and control strategies using census-based populations. BMC Public Health, 2013 Oct;13(1), 940. doi: 10.1186/1471-2458-13-940. PubMed PMID: [24103508](http://www.ncbi.nlm.nih.gov/pubmed/24103508). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/PMID24103508)
 
@@ -26,11 +26,11 @@ Paparian J, Brown S, Burke D, Grefenstette J. "FRED Navigator: An interactive sy
 
 **2011**
 
-Brown ST, Tai JH, Bailey RR, Cooley PC, Wheaton WD, Potter MA, Voorhees RE, Lejeune M, Grefenstette JJ, Burke DS, McGlone SM, Lee BY. Would school closure for the 2009 H1N1 influenza epidemic have been worth the cost?: A computational simulation of Pennsylvania. BMC Public Health. BMC Public Health. 2011 May 20;11:353. doi: 10.1186/1471-2458-11-353. PubMed PMID: 21599920; PubMed Central PMCID: PMC3119163
+Brown ST, Tai JH, Bailey RR, Cooley PC, Wheaton WD, Potter MA, Voorhees RE, Lejeune M, Grefenstette JJ, Burke DS, McGlone SM, Lee BY. Would school closure for the 2009 H1N1 influenza epidemic have been worth the cost?: A computational simulation of Pennsylvania. BMC Public Health. BMC Public Health. 2011 May 20;11:353. doi: 10.1186/1471-2458-11-353. PubMed PMID: [21599920](http://www.ncbi.nlm.nih.gov/pubmed/21599920); PubMed Central PMCID: PMC3119163
 
-Cooley P, Brown S, Cajka J, Chasteen B, Ganapathi L, Grefenstette J, Hollingsworth CR, Lee BY, Levine B, Wheaton WD, Wagener DK. The role of subway travel in an influenza epidemic: A New York City simulation. J Urban Health. 2011 Oct;88(5):982-95. PubMed PMID: 21826584; PubMed Central PMCID: PMC3191213.
+Cooley P, Brown S, Cajka J, Chasteen B, Ganapathi L, Grefenstette J, Hollingsworth CR, Lee BY, Levine B, Wheaton WD, Wagener DK. The role of subway travel in an influenza epidemic: A New York City simulation. J Urban Health. 2011 Oct;88(5):982-95. PubMed PMID: [21826584](http://www.ncbi.nlm.nih.gov/pubmed/21826584); PubMed Central PMCID: PMC3191213.
 
-Lee BY, Brown ST, Bailey RR, Zimmerman RK, Potter MA, McGlone SM, Cooley PC, Grefenstette JJ, Zimmer SM, Wheaton WD, Quinn SC, Voorhees RE, Burke DS. The benefits to all of ensuring equal and timely access to influenza vaccines in poor communities. Health Aff (Millwood). 2011 Jun;30(6):1141-50. PubMed PMID: 21653968; PubMed Central PMCID: PMC3385997
+Lee BY, Brown ST, Bailey RR, Zimmerman RK, Potter MA, McGlone SM, Cooley PC, Grefenstette JJ, Zimmer SM, Wheaton WD, Quinn SC, Voorhees RE, Burke DS. The benefits to all of ensuring equal and timely access to influenza vaccines in poor communities. Health Aff (Millwood). 2011 Jun;30(6):1141-50. PubMed PMID: [21653968](http://www.ncbi.nlm.nih.gov/pubmed/21653968); PubMed Central PMCID: PMC3385997
 
 **2010**
 
