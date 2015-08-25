@@ -1,4 +1,4 @@
-# Welcome
+### Welcome
 
 FRED (A Framework for Reconstructing Epidemiological Dynamics) is an open source modeling system developed by the 
 University of Pittsburgh [Public Health Dynamics Laboratory](http://www.phdl.pitt.edu "PHDL website") in collaboration with the [Pittsburgh Supercomputing Center](http://www.psc.edu "PSC website") and the 
@@ -21,5 +21,5 @@ If you use FRED in your research, please use the following citation:
 
 Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton WD, Fyshe A, Galloway DD, Sriram A, Guclu H, Abraham T, Burke DS. FRED (A Framework for Reconstructing Epidemic Dynamics): An open-source software system for modeling infectious diseases and control strategies using census-based populations. *BMC Public Health,* 2013 Oct;13(1), 940. doi: 10.1186/1471-2458-13-940. PubMed PMID: [24103508](http://www.ncbi.nlm.nih.gov/pubmed/24103508 "PubMed Link").
 
-###Funding
+### Funding
 Support for this work is provided by the National Institute of General Medical Sciences under MIDAS grant 1U54GM088491-01 and by the Vaccine Modeling Initiative, funded by the Bill and Melinda Gates Foundation.
