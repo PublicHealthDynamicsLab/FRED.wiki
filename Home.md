@@ -23,5 +23,3 @@ Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton 
 
 ###Funding
 Support for this work is provided by the National Institute of General Medical Sciences under MIDAS grant 1U54GM088491-01 and by the Vaccine Modeling Initiative, funded by the Bill and Melinda Gates Foundation.
-
-&copy; 2012-2014 [Public Health Dynamics Laboratory] (http://www.phdl.pitt.edu "PHDL website"), University of Pittsburgh</span>
