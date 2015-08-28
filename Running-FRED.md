@@ -6,25 +6,16 @@ generally have the form `fred_xxx`. Use `fred_help` to list the available
 FRED commands:
 
      % fred_help
-
      This is the fred_help command.
-
      To get help for any specific command, try:
-
         <fred_command> --help
 
      Some important fred command are:
-
      ## Job control
-
           fred_clear_all_results
-
           fred_delete
-
           fred_job
-
           fred_jobs
-
      ...
 
 ### Run-time Parameters
@@ -49,7 +40,6 @@ are specified with lines of the form:
 For example:
 
     days = 100
-
     diseases = 1
 
 If a parameter appears in both `defaults` and `params`, the value in `params`
@@ -85,7 +75,6 @@ Go to the directory FRED/tutorial
 Use a text editor to create a `params` file that contains the lines:
 
      days = 100
-
      fips = 42065
 
 These parameters tell FRED to simulate an influenza epidemic in
@@ -141,3 +130,30 @@ Run FRED on file `params` with `run_number = 2`
 Run FRED on file `params.foo` with run number = 2 writing output files to `./OUT.foo`:
 
     % FRED params.foo 2 OUT.foo
+
+### The run_fred command
+
+The `run_fred` command performs multiple realizations (runs) in a local
+directory. Each run uses a distinct seed for the random number
+generator, so the results will vary from run to run. The format is:
+
+           run_fred -p paramfile -d directory -s start_run -n end_run
+
+The order of the arguments doesn't matter, and all arguments have
+default values:
+
+        p="params", d="", s=1, n=1
+
+So
+
+        % run_fred -n 3
+
+is the same as:
+
+        % FRED params 1 OUT > OUT/LOG1
+        % FRED params 2 OUT > OUT/LOG2
+        % FRED params 3 OUT > OUT/LOG3
+
+The random seed for each run is set based on the both the seed value in
+the `params` file and on the run number, so a collection of FRED runs can
+be executed in any order with the same results.
