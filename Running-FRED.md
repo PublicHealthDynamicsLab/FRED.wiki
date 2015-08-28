@@ -1,0 +1,143 @@
+### FRED commands
+
+FRED is usually run via the command line. (There are some experimental
+web interfaces, and other GUIs under development.) FRED commands
+generally have the form `fred_xxx`. Use `fred_help` to list the available
+FRED commands:
+
+     % fred_help
+
+     This is the fred_help command.
+
+     To get help for any specific command, try:
+
+        <fred_command> --help
+
+     Some important fred command are:
+
+     ## Job control
+
+          fred_clear_all_results
+
+          fred_delete
+
+          fred_job
+
+          fred_jobs
+
+     ...
+
+### Run-time Parameters
+
+The run-time parameters for FRED are contained in two parameter
+files:
+
+`$FRED_HOME/input_files/defaults` contains the default values of all
+defined run-time parameters. This file should not be modified.
+
+The second file (usually called `params`) contains any parameter values
+that the user wants to override the default values. The `params` file
+should be in the project's working directory (that can be anywhere on
+the system), and it must exists but it may be empty.
+
+Both files have the same format. Lines that begin with a "#" character
+are considered comments and are ignored. Parameters with scalar values
+are specified with lines of the form:
+
+    <name> = <value>
+
+For example:
+
+    days = 100
+
+    diseases = 1
+
+If a parameter appears in both `defaults` and `params`, the value in `params`
+overrides the value in `defaults`.
+
+### Running FRED
+
+Usually you will want to use one of job control commands for running a
+large number of simulations with FRED, but for now we will run FRED
+directly from the command line.
+
+The FRED program takes an optional command line argument, the path to
+and name of the run-time parameters file:
+
+    % FRED parameter_file_name
+
+If the argument is omitted the file "params" in the current working
+directory is assumed. The parameter file must exist, but it may be empty
+if you only want the default parameter values
+
+By default, FRED will created a directory called `OUT` and write a daily
+epidemic report to a file called `OUT/out1.txt`. Log messages will be
+printed on the screen, but can be saved to a file:
+
+    % FRED parameter_file_name > LOG.txt
+
+### Exercise: running FRED
+
+Go to the directory FRED/tutorial
+
+    % cd $FRED_HOME/tutorial
+
+Use a text editor to create a `params` file that contains the lines:
+
+     days = 100
+
+     fips = 42065
+
+These parameters tell FRED to simulate an influenza epidemic in
+Jefferson County, PA (with FIPS code 42065) for 100 days.  All other
+parameters will be read from FRED/input_files/defaults
+
+Run the command
+
+    % FRED params > LOG.txt
+
+Open the file `OUT/out1.txt` in a text editor to examine it.  The file
+`LOG.txt` contains log messages that show FRED in action. The LOG file is
+often helpful if errors occur.
+
+
+### FRED command line options
+
+The FRED executable takes some command line options:
+
+    FRED [paramfile [run_number [directory]]]
+
+The arguments are optional from right to left.
+
+If all three arguments are given, FRED uses the given paramfile, runs a
+single replication with number `run_number`, and writes output files to
+the given directory. The output directory is relative to the current
+working directory.
+
+If the third argument is omitted, the output directory is taken from the
+runtime parameter `outdir`, with default value OUT.
+
+If both the second and third arguments are missing, `run_number` defaults
+to 1.
+
+If all arguments are missing, `paramfile` defaults to `params`. 
+
+### Exercise: using FRED command line options
+
+Try the following:
+
+Run FRED on file `params` and write output files to `./OUT`:
+
+    % FRED
+
+Run FRED on file `params.foo` and write output files to `./OUT`:
+
+    % FRED params.foo
+
+Run FRED on file `params` with `run_number = 2`
+
+    % FRED params 2
+
+Run FRED on file `params.foo` with run number = 2 writing output files to `./OUT.foo`:
+
+    % FRED params.foo 2 OUT.foo
