@@ -1,32 +1,10 @@
+FRED is usually run via the command line. (There are some experimental web interfaces, and other GUIs under development.) This document shows you how to interact with FRED via the command line.
+
 **NOTE:** Throughout this document, "%" refers to the system prompt and is not part of the typed command.
-
-### FRED commands
-
-FRED is usually run via the command line. (There are some experimental
-web interfaces, and other GUIs under development.) FRED commands
-generally have the form `fred_xxx`. Use `fred_help` to list the available
-FRED commands:
-
-     % fred_help
-     This is the fred_help command.
-     To get help for any specific command, try:
-        <fred_command> --help
-
-     Some important fred command are:
-     ## Job control
-          fred_clear_all_results
-          fred_delete
-          fred_job
-          fred_jobs
-     ...
-
-
-
 
 ### Run-time Parameters
 
-The run-time parameters for FRED are contained in two plain text **parameter
-files**:
+FRED begin each run by reading in two plain-text **parameter files** that provide values that control the simulation:
 
 `FRED/input_files/defaults` contains the default values of all
 defined run-time parameters. This file should not be modified.
@@ -47,12 +25,14 @@ For example:
      days = 100
      diseases = 1
 
+Other parameter formats will be described in the **Parameters** section.
+
 If a parameter appears in both `defaults` and `params`, the value in `params`
 overrides the value in `defaults`.
 
-### Running FRED
+### Running FRED directly
 
-Usually you will want to use one of job control commands for running a
+Usually you will want to use one of job control commands described below for running a
 large number of simulations with FRED, but for now we will run FRED
 directly from the command line.
 
@@ -93,14 +73,14 @@ often helpful if errors occur.
 
 ### FRED command line options
 
-The FRED executable takes some command line options:
+The FRED program takes up to three command line options:
 
     % FRED [paramfile [run_number [directory]]]
 
 The arguments are optional from right to left.
 
-If all three arguments are given, FRED uses the given paramfile, runs a
-single replication with number `run_number`, and writes output files to
+If all three arguments are given, FRED reads the user-provided parameters from the given paramfile, runs a
+single simulation with number `run_number`, and writes its output files to
 the given directory. The output directory is relative to the current
 working directory.
 
@@ -116,11 +96,11 @@ If all arguments are missing, `paramfile` defaults to `params`. 
 
 Try the following:
 
-Run FRED on file `params` and write output files to `./OUT`:
+Run FRED with file `params` and write output files to directory `OUT`:
 
     % FRED
 
-Run FRED on file `params.foo` and write output files to `./OUT`:
+Run FRED with parameter file `params.foo` and write output files to `OUT`:
 
     % FRED params.foo
 
@@ -128,9 +108,75 @@ Run FRED on file `params` with `run_number = 2`
 
     % FRED params 2
 
-Run FRED on file `params.foo` with run number = 2 writing output files to `./OUT.foo`:
+Run FRED on file `params.foo` with run number = 2 writing output files to directory `OUT.foo`:
 
     % FRED params.foo 2 OUT.foo
+
+### FRED commands
+
+FRED provides **commands** that facilitate performing several common simulation tasks.
+FRED commands generally have the form `fred_xxx`. 
+
+
+### The fred_help command
+
+Use `fred_help` to list all the available FRED commands:
+
+```
+% fred_help
+This is the fred_help command.
+
+To get help for specific topics, try:
+   fred_help topic
+
+To get help for any specific command, try:
+   <fred_command> --help
+
+Some important fred commands are:
+
+## Documentation
+    fred_help -- this program
+    fred_param <string> -- search for parameters that contain given string
+
+## Setting up simulation work flows
+     fred_set
+     fred_calibrate
+     fred_get_fips
+     fred_make_params
+     fred_make_qsub
+     fred_make_tasks
+     fred_make_rt
+     fred_rt
+
+## Job control
+     run_fred
+     fred_clear_all_results
+     fred_delete
+     fred_job
+     fred_jobs
+     fred_sa
+
+## Retrieving information from a FRED job
+     fred_find
+     fred_log
+     fred_status
+     fred_AR
+     fred_CAR
+     fred_R0
+     fred_cd
+     fred_csv
+     fred_density
+     fred_get_places
+     fred_id
+     fred_peak
+     fred_plot
+     fred_tail
+
+## Making maps and movies
+     fred_make_map
+     fred_make_maps
+     fred_make_movie
+```
 
 ### The run_fred command
 
@@ -219,5 +265,4 @@ To delete the job, use:
 ```
     % fred_delete -k ex4
 ```
-
 
