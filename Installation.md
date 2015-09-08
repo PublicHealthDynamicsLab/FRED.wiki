@@ -32,11 +32,11 @@ If using Cygwin, the following installation packages are recommended:
 
 1. Add these lines to .bashrc:
 
-     export FRED_HOME=$HOME/FRED
-
-     export FRED_GNUPLOT=/usr/local/bin/gnuplot
-
-     export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH
+      export FRED_HOME=$HOME/FRED
+      
+      export FRED_GNUPLOT=/usr/local/bin/gnuplot
+    
+      export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH
 
 2. Open Xcode and make sure the license is accepted
 
