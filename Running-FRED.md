@@ -1,4 +1,4 @@
-**NOTE: Throughout this document, `%` refers to the system prompt and is not part of the typed command.**
+NOTE: Throughout this document, `%` refers to the system prompt and is not part of the typed command.
 
 ### FRED commands
 
