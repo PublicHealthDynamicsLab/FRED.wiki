@@ -35,12 +35,12 @@ Both files have the same format. Lines that begin with a "#" character
 are considered comments and are ignored. Parameters with scalar values
 are specified with lines of the form:
 
-    <name> = <value>
+     <name> = <value>
 
 For example:
 
-    days = 100
-    diseases = 1
+     days = 100
+     diseases = 1
 
 If a parameter appears in both `defaults` and `params`, the value in `params`
 overrides the value in `defaults`.
@@ -54,7 +54,7 @@ directly from the command line.
 The FRED program takes an optional command line argument, the path to
 and name of the run-time parameters file:
 
-    % FRED parameter_file_name
+     % FRED parameter_file_name
 
 If the argument is omitted the file "params" in the current working
 directory is assumed. The parameter file must exist, but it may be empty
@@ -64,13 +64,13 @@ By default, FRED will created a directory called `OUT` and write a daily
 epidemic report to a file called `OUT/out1.txt`. Log messages will be
 printed on the screen, but can be saved to a file:
 
-    % FRED parameter_file_name > LOG.txt
+     % FRED parameter_file_name > LOG.txt
 
 ### Exercise: running FRED
 
 Go to the directory FRED/tutorial
 
-    % cd $FRED_HOME/tutorial
+     % cd $FRED_HOME/tutorial
 
 Use a text editor to create a `params` file that contains the lines:
 
@@ -94,7 +94,7 @@ often helpful if errors occur.
 
 The FRED executable takes some command line options:
 
-    FRED [paramfile [run_number [directory]]]
+    % FRED [paramfile [run_number [directory]]]
 
 The arguments are optional from right to left.
 
@@ -137,22 +137,25 @@ The `run_fred` command performs multiple realizations (runs) in a local
 directory. Each run uses a distinct seed for the random number
 generator, so the results will vary from run to run. The format is:
 
-           run_fred -p paramfile -d directory -s start_run -n end_run
+    % run_fred -p paramfile -d directory -s start_run -n end_run
 
 The order of the arguments doesn't matter, and all arguments have
 default values:
 
-        p="params", d="", s=1, n=1
+    p="params"
+    d=""
+    s=1
+    n=1
 
 So
 
-        % run_fred -n 3
+    % run_fred -n 3
 
 is the same as:
 
-        % FRED params 1 OUT > OUT/LOG1
-        % FRED params 2 OUT > OUT/LOG2
-        % FRED params 3 OUT > OUT/LOG3
+    % FRED params 1 OUT > OUT/LOG1
+    % FRED params 2 OUT > OUT/LOG2
+    % FRED params 3 OUT > OUT/LOG3
 
 The random seed for each run is set based on the both the seed value in
 the `params` file and on the run number, so a collection of FRED runs can
