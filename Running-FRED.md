@@ -18,6 +18,9 @@ FRED commands:
           fred_jobs
      ...
 
+
+NOTE: Throughout this document, **%** refers to the system prompt and is not part of the typed command.
+
 ### Run-time Parameters
 
 The run-time parameters for FRED are contained in two parameter
