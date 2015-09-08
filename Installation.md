@@ -43,7 +43,7 @@ If using Cygwin, the following installation packages are recommended:
 3. Install XCode command line tools:
 
 ```
-    % xcode-select –install`
+    % xcode-select –install
 ```
 
 4. Install latest version of XQuartz
