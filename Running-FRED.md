@@ -25,16 +25,16 @@ FRED commands:
 
 ### Run-time Parameters
 
-The run-time parameters for FRED are contained in two parameter
-files:
+The run-time parameters for FRED are contained in two plain text **parameter
+files**:
 
-`$FRED_HOME/input_files/defaults` contains the default values of all
+`FRED/input_files/defaults` contains the default values of all
 defined run-time parameters. This file should not be modified.
 
 The second file (usually called `params`) contains any parameter values
 that the user wants to override the default values. The `params` file
-should be in the project's working directory (that can be anywhere on
-the system), and it must exists but it may be empty.
+should be in the project's working directory (which can be anywhere on
+the system). The `params` must exists but it may be empty.
 
 Both files have the same format. Lines that begin with a "#" character
 are considered comments and are ignored. Parameters with scalar values
@@ -63,19 +63,15 @@ and name of the run-time parameters file:
 
 If the argument is omitted the file "params" in the current working
 directory is assumed. The parameter file must exist, but it may be empty
-if you only want the default parameter values
+if you only want the default parameter values.
 
-By default, FRED will created a directory called `OUT` and write a daily
+By default, FRED will create a directory called `OUT` and write a daily
 epidemic report to a file called `OUT/out1.txt`. Log messages will be
 printed on the screen, but can be saved to a file:
 
      % FRED parameter_file_name > LOG.txt
 
-### Exercise: running FRED
-
-Go to the directory FRED/tutorial
-
-     % cd $FRED_HOME/tutorial
+### Example: running FRED
 
 Use a text editor to create a `params` file that contains the lines:
 
@@ -84,9 +80,9 @@ Use a text editor to create a `params` file that contains the lines:
 
 These parameters tell FRED to simulate an influenza epidemic in
 Jefferson County, PA (with FIPS code 42065) for 100 days.  All other
-parameters will be read from FRED/input_files/defaults
+parameters will be read from `FRED/input_files/defaults`
 
-Run the command
+To run FRED, use the command
 
     % FRED params > LOG.txt
 
