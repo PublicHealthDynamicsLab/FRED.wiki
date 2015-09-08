@@ -12,3 +12,33 @@ FRED provides several commands for retrieving data from FRED jobs. Note that all
 ```
 
 The last two commands provide a wealth of detailed data from the FRED job.
+
+### The fred_csv command
+
+The `fred_csv` command prints a report giving the values of FRED output variables for each day of the simulation.  If the job included multiple runs, you will get the mean and standard deviation for each variable, for each day.
+You can save this report to a file that can be opened using a spreadsheet program, e.g. Excel.
+
+```
+    fred_csv -k key [options] where options include:
+             -k  key    -- the key for a FRED job (required)
+             -v var     -- if set, the variable to be reported. (default: report all variables.)
+             -r run     -- if set, report a specific run number. (default: report mean and std. dev. over all runs.)
+```
+
+**Examples**
+
+- Collect the data from the job ex4 once it is completed:
+```
+    % fred_csv -k ex4 > ex4.csv
+```
+Try opening this file using Excel.
+
+- Create a file with the data from a single run, for example, run 2:
+```
+    % fred_csv -k ex4 -r 2 > ex4_run2.csv
+```
+
+- Create a file with the time series for a single output variable, for example, the attack rate AR:
+```
+    % fred_csv -k ex4 -v AR > ex4_AR.csv
+```
