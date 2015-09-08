@@ -45,3 +45,36 @@ _Create a file with the time series for a single output variable, for example, t
     % fred_csv -k ex4 -v AR > ex4_AR.csv
 ```
 
+### The fred_plot command
+
+The `fred_plot` using gunplay to create plots from FRED jobs.  It uses `fred_csv` to obtain the data requested and then creates a gunplay script to plot the graph and optionally displays the result on the terminal.
+ 
+Like most FRED commands, you can see the list of options by specifying "--help" or "-h" on the command line:
+
+```
+% fred_plot -h
+usage: fred_plot -k key -v var [ options ], where options include:
+       -a: show individual runs.
+       -b: plot bar charts instead of curves.
+       -d 0/1 : display the image file (default = 1).
+       -e: include errorbars on plot.
+       -f font : use the named font
+       -F fontsize: specify font size
+       -h: print this help message.
+       -k key [ -k key ... ]: keys of jobs to plot
+       -n: scale y-axis to show counts per <s> people.
+       -o outfile: send output image to indicated file.
+       -s <s> : scale factor for normalization
+       -t title: Title to appear on plot.
+       -v var [ -v var ... ]: variable to be plotted.
+       -V : show available plottabel variables.
+       -w: plot variables averaged over epi weeks.
+       -x xmin: min value for x-axis.
+       -X xmax: max value for x-axis.
+       -y ymin: min value for y-axis.
+       -Y ymax: max value for y-axis.
+       --xtics <n>: put xtics every <n> units
+       --xlabel <s>: label the x axis with "s"
+       --ylabel <s>: label the y axis with "s"
+       --year 1: show year in xtics
+```
