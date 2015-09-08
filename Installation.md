@@ -32,35 +32,42 @@ If using Cygwin, the following installation packages are recommended:
 
 1. Add these lines to .bashrc:
 
-      `export FRED_HOME=$HOME/FRED`
-      
-      `export FRED_GNUPLOT=/usr/local/bin/gnuplot`
-    
-      `export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH`
+```
+    export FRED_HOME=$HOME/FRED
+    export FRED_GNUPLOT=/usr/local/bin/gnuplot
+    export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH
+```
 
 2. Open Xcode and make sure the license is accepted
 
 3. Install XCode command line tools:
 
-    `% xcode-select –install`
+```
+    % xcode-select –install`
+```
 
 4. Install latest version of XQuartz
 
 5. Install homebrew:
 
-  `  % sh < ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-
-    `% brew doctor`
+ ```
+    % sh < ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+    % brew doctor
+```
 
 6. Install ffmpeg app (optional):
 
-   ` % brew install ffmpeg`
+```
+    % brew install ffmpeg
+```
 
 7. Restart terminal
 
 8. Clone FRED:
 
-   ` % git clone git://github.com/FRED-Pitt/FRED.git`
+```
+    % git clone git://github.com/FRED-Pitt/FRED.git
+```
 
 ### Environmental Variables
 
@@ -68,13 +75,16 @@ To run FRED from any working directory, you should set an environmental
 variable FRED_HOME to the location of the top-level FRED directory.  If
 you use bash, add the following lines to your .profile or .bashrc:
 
-        `export FRED_HOME=$HOME/FRED`
-
-        `export PATH=${FRED_HOME}/bin:/usr/local/bin:$PATH`
+```
+    export FRED_HOME=$HOME/FRED
+    export PATH=${FRED_HOME}/bin:/usr/local/bin:$PATH
+```
 
 If you have installed gnuplot, include the line
 
-       `export FRED_GNUPLOT=/usr/local/bin/gnuplot`
+```
+    export FRED_GNUPLOT=/usr/local/bin/gnuplot
+```
 
 Modify as needed to reflect the locations on your system.
 
@@ -86,7 +96,9 @@ FRED is released with an Open Source License (BSD 3-Clause)
 
 To make a local copy, go to your home directory and enter:
 
-   `% git clone git://github.com/FRED-Pitt/FRED.git`
+```
+    % git clone git://github.com/FRED-Pitt/FRED.git
+````
 
 This will create a directory called FRED with the current distribution.
 
@@ -95,7 +107,9 @@ This will create a directory called FRED with the current distribution.
 Once you have cloned FRED using github, you can update to get the latest
 version as follows:
 
-       `% fred_update`
+```
+    % fred_update
+```
 
 This will download and install any changes you need to sync with the
 current distribution. It will not overwrite any changes you have made to
@@ -106,22 +120,21 @@ your working directories.
 Once you have set your environmental variables and cloned FRED as
 described above, go to the FRED directory and compile the system:
 
-`    % cd $FRED_HOME`
-
-    `% make `
+```
+    % cd $FRED_HOME
+    % make 
+````
 
 To check your installation of FRED, run the regression test script. If
 there are no error messages, your installation is complete. A successful
 test looks like:
 
-`    % fred_rt`
-
-    `FRED regression test: base`
-
-    `run 1 ... run 2 ...`
-
-    `comparing results ...`
-
-    `regression test passed`
+```
+    % fred_rt
+    FRED regression test: base
+    run 1 ... run 2 ...
+    comparing results ...
+    regression test passed
+```
 
 If you see this, FRED is installed. Congratulations!
