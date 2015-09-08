@@ -185,11 +185,11 @@ where options include:
     -n number_of_runs	-- number of runs in the job
 ```
 
-All the data associated with a job is stored in a database called FRED/RESULTS. You can manage the database using these commands:
+All the data associated with a job is stored in a database called `$FRED_HOME/RESULTS`. You can manage the database using these commands:
 
 ```
-    fred_jobs                -- lists all jobs in RESULTS database
-    fred_clear_all_results   -- delete all jobs in RESULTS database
+    fred_jobs                -- lists all jobs in the RESULTS database
+    fred_clear_all_results   -- delete all jobs in the RESULTS database
     fred_delete -k key       -- delete the job with given key
 ```
 
