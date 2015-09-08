@@ -11,12 +11,13 @@ fred_csv    -k key             -- print a csv file with the FRED output variable
 fred_plot   -k key [options]   -- plot output from the given job (requires gnuplot)
 ```
 
-The last two commands provide a wealth of detailed data from the FRED job.
+The last two commands provide access to a wealth of detailed data from the FRED job.
 
 ### The fred_csv command
 
-The `fred_csv` command prints a report giving the values of FRED output variables for each day of the simulation.  If the job included multiple runs, you will get the mean and standard deviation for each variable, for each day.
-You can save this report to a file that can be opened using a spreadsheet program, e.g. Excel.
+The `fred_csv` command creates a comma-separated file giving the values of FRED output variables for each day of the simulation.  If the job included multiple runs, you will get the mean and standard deviation for each variable, for each day.
+
+You can save the results to a file that can be opened using a spreadsheet program, e.g. Excel.
 
 ```
 fred_csv -k key [options] where options include:
@@ -30,8 +31,9 @@ fred_csv -k key [options] where options include:
 _Collect the data from the job ex4 once it is completed:_
 ```
     % fred_csv -k ex4 > ex4.csv
+    % open ex4.csv
 ```
-Try opening this file using Excel.
+The second command above will open the file using Excel.
 
 _Create a file with the data from a single run, for example, run 2:_
 ```
@@ -42,3 +44,4 @@ _Create a file with the time series for a single output variable, for example, t
 ```
     % fred_csv -k ex4 -v AR > ex4_AR.csv
 ```
+
