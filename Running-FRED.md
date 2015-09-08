@@ -165,3 +165,32 @@ is the same as:
 The random seed for each run is set based on the both the seed value in
 the `params` file and on the run number, so a collection of FRED runs can
 be executed in any order with the same results.
+
+**NOTE:** You will not normally use `run_fred` directly; instead, you will use the `fred_job` command (described next) which uses `run_fred` and also creates additional files that help you manage your work.  But it is a good idea to use `run_fred` when initially developing or debugging models.  If you have errors, check the LOG files in the OUT directory.
+
+### The fred_job command
+
+A FRED **job** is a set of simulations that use the same parameters, except for the initial seed for the random number generator. Running multiple replications permits statistical analysis. To start a FRED job, use the command
+
+```
+    fred_job [options]
+```
+
+where options include:
+
+```
+    -h                  -- print help
+    -k key              -- assign job the specified key
+    -p paramsfile       -- use named param file
+    -n number_of_runs	-- number of runs in the job
+```
+
+All the data associated with a job is stored in a database called FRED/RESULTS. You can manage the database using these commands:
+
+```
+    fred_jobs                -- lists all jobs in RESULTS database
+    fred_clear_all_results   -- delete all jobs in RESULTS database
+    fred_delete -k key       -- delete the job with given key
+```
+
+
