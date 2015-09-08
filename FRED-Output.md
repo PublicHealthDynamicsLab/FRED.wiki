@@ -27,18 +27,18 @@ You can save this report to a file that can be opened using a spreadsheet progra
 
 **Examples**
 
-- Collect the data from the job ex4 once it is completed:
+_Collect the data from the job ex4 once it is completed:_
 ```
     % fred_csv -k ex4 > ex4.csv
 ```
 Try opening this file using Excel.
 
-- Create a file with the data from a single run, for example, run 2:
+_Create a file with the data from a single run, for example, run 2:_
 ```
     % fred_csv -k ex4 -r 2 > ex4_run2.csv
 ```
 
-- Create a file with the time series for a single output variable, for example, the attack rate AR:
+_Create a file with the time series for a single output variable, for example, the attack rate AR:_
 ```
     % fred_csv -k ex4 -v AR > ex4_AR.csv
 ```
