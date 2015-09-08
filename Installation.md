@@ -32,35 +32,35 @@ If using Cygwin, the following installation packages are recommended:
 
 1. Add these lines to .bashrc:
 
-    `export FRED_HOME=$HOME/FRED`
+     export FRED_HOME=$HOME/FRED
 
-    `export FRED_GNUPLOT=/usr/local/bin/gnuplot`
+     export FRED_GNUPLOT=/usr/local/bin/gnuplot
 
-    `export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH`
+     export PATH=.:$HOME/FRED/bin:/usr/local/bin:$PATH
 
 2. Open Xcode and make sure the license is accepted
 
 3. Install XCode command line tools:
 
-    `% xcode-select –install`
+    % xcode-select –install
 
 4. Install latest version of XQuartz
 
 5. Install homebrew:
 
-    `% sh < ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+    % sh < ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
 
-    `% brew doctor`
+    % brew doctor
 
 6. Install ffmpeg app (optional):
 
-    `% brew install ffmpeg`
+    % brew install ffmpeg
 
 7. Restart terminal
 
 8. Clone FRED:
 
-    `% git clone git://github.com/FRED-Pitt/FRED.git`
+    % git clone git://github.com/FRED-Pitt/FRED.git
 
 ### Environmental Variables
 
