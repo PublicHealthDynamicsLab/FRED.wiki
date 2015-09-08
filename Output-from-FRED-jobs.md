@@ -78,3 +78,68 @@ usage: fred_plot -k key -v var [ options ], where options include:
        --ylabel <s>: label the y axis with "s"
        --year 1: show year in xtics
 ```
+
+**Examples**
+
+_Create a plot of the attack rate AR for job ex4:_
+```
+% fred_plot -k ex4 -v AR
+```
+
+_Change the title:_
+```
+% fred_plot -k ex4 -v AR -t "Influenza in Punxsutawney"
+```
+
+_Plot several variable at once:_
+```
+% fred_plot -k ex4 -v S -v E -v I -v R -t "Influenza in Punxsutawney"
+```
+
+_Plot weekly incidence with errorbars:_
+```
+% fred_plot -k ex4 -v C -w -t "Influenza in Punxsutawney" -e
+```
+
+_Normalize to the population size, using weekly bar charts:_
+```
+% fred_plot -k ex4 -v C -t "Influenza in Punxsutawney" -n -b -w
+```
+
+_Use option "-a" to see individual runs:_
+``` 
+% fred_plot -k ex4 -v C -a
+```
+
+### fred_plot output files
+
+`fred_plot` prints the name of the gnuplot source file and the image (pdf) file.
+You can edit the gnuplot source file to change plot styles as needed.
+All the data from the FRED job needed is included within the gnuplot file.
+
+```
+% fred_plot -k ex4 -v C
+fred_plot: source_file = plot-C.plt  image_file = plot-C.pdf
+
+% cat plot-C.plt
+
+#!/usr/local/bin/gnuplot
+# file: plot-C.plt
+# created: Tue Oct 21 09:26:47 2014
+# command line used to generate this file:
+# fred_plot -k ex4 -v C
+set terminal pdf font 'Helvetica,12' linewidth 3 size 7,5
+set title "FRED Simulation" font "Helvetica,16"
+set output "plot-C.pdf"
+...
+plot \
+'-' using ($1):($9) title 'Incidence' with lines lt 1 lw 5
+Day,WkDay,Date,Week,Year,Runs,N_mean,N_std,C_mean,C_std
+0,Mon,2012-01-02,1,2012,10,45318,0,10,0
+1,Tue,2012-01-03,1,2012,10,45318,0,3.7,2.35938
+2,Wed,2012-01-04,1,2012,10,45318,0,7.8,5.20256
+3,Thu,2012-01-05,1,2012,10,45318,0,16.4,7.94705
+...
+
+```
+
