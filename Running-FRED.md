@@ -1,3 +1,5 @@
+**NOTE: Throughout this document, `%` refers to the system prompt and is not part of the typed command.**
+
 ### FRED commands
 
 FRED is usually run via the command line. (There are some experimental
@@ -19,7 +21,7 @@ FRED commands:
      ...
 
 
-NOTE: Throughout this document, **%** refers to the system prompt and is not part of the typed command.
+
 
 ### Run-time Parameters
 
