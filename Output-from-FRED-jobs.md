@@ -117,7 +117,7 @@ _Use option "-a" to see individual runs:_
 % fred_plot -k test -v C -a
 ```
 
-#### Editing the plot files
+#### Editing the gnuplot files
 
 `fred_plot` prints the name of the gnuplot source file and the image (pdf) file.
 You can edit the gnuplot source file to change plot styles as needed.
