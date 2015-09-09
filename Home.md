@@ -14,10 +14,10 @@ networks. Multiple circulating and evolving strains can be simulated. Mitigation
 FRED is available through open source in the hopes of making large-scale agent-based epidemic models more useful to the policy-making community, the research community, and as a teaching tool for students in public health.
 
 
-### How to cite FRED
+#### How to cite FRED
 If you use FRED in your research, please use the following citation: 
 
 Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton WD, Fyshe A, Galloway DD, Sriram A, Guclu H, Abraham T, Burke DS. FRED (A Framework for Reconstructing Epidemic Dynamics): An open-source software system for modeling infectious diseases and control strategies using census-based populations. *BMC Public Health,* 2013 Oct;13(1), 940. doi: 10.1186/1471-2458-13-940. PubMed PMID: [24103508](http://www.ncbi.nlm.nih.gov/pubmed/24103508 "PubMed Link").
 
-### Funding
+#### Funding
 Support for this work is provided by the National Institute of General Medical Sciences under MIDAS grant 1U54GM088491-01 and by the Vaccine Modeling Initiative, funded by the Bill and Melinda Gates Foundation.
