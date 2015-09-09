@@ -17,6 +17,7 @@ The following examples assume that we have already run a FRED job:
     % fred_job -k test -n 5 > test.out &
 ```
 
+---
 
 #### `fred_status`
 
@@ -25,6 +26,8 @@ The following examples assume that we have already run a FRED job:
 % fred_status -k test
 FINISHED Wed Sep  9 12:48:38 2015
 ```
+
+---
 
 #### `fred_log`
 
@@ -46,6 +49,8 @@ FRED finished Wed Sep  9 12:48:34 2015
 FRED took 1.110621 seconds
 ```
 
+---
+
 #### `fred_find`
 
 `fred_find` shows the location of the directory containing the data for the job:
@@ -53,6 +58,8 @@ FRED took 1.110621 seconds
 % fred_find -k test
 /Users/gref/FRED/RESULTS/JOB/6096
 ```
+
+---
 
 #### `fred_AR`
 
@@ -62,6 +69,8 @@ FRED took 1.110621 seconds
 49.498 0.37446
 ```
 
+---
+
 #### `fred_R0`
 
 `fred_R0` print the mean and standard deviation of the observed R0:
@@ -69,6 +78,8 @@ FRED took 1.110621 seconds
 % fred_R0 -k test
 1.58 0.37683
 ```
+
+---
 
 #### `fred_peak`
 
@@ -80,7 +91,7 @@ FRED took 1.110621 seconds
 
 ---
 
-The last two commands provide access to a wealth of detailed data from the FRED job.
+The following two commands provide access to a wealth of detailed data from the FRED job.
 
 #### `fred_csv`
 
@@ -97,22 +108,24 @@ fred_csv -k key [options] where options include:
 
 **Examples**
 
-_Collect the data from the job once it is completed:_
+**Collect the data from the job once it is completed:**
 ```
     % fred_csv -k test > test.csv
     % open test.csv
 ```
 The second command above will open the file using Excel.
 
-_Create a file with the data from a single run, for example, run 2:_
+**Create a file with the data from a single run, for example, run 2:**
 ```
     % fred_csv -k test -r 2 > test_run2.csv
 ```
 
-_Create a file with the time series for a single output variable, for example, the attack rate AR:_
+**Create a file with the time series for a single output variable, for example, the attack rate AR:**
 ```
     % fred_csv -k test -v AR > test_AR.csv
 ```
+
+---
 
 #### `fred_plot`
 
