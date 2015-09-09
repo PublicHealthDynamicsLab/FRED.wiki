@@ -79,6 +79,7 @@ usage: fred_plot -k key -v var [ options ], where options include:
        -X xmax: max value for x-axis.
        -y ymin: min value for y-axis.
        -Y ymax: max value for y-axis.
+       --png 1: create PNG output file; otherwise create PDF file (the default)
        --xtics <n>: put xtics every <n> units
        --xlabel <s>: label the x axis with "s"
        --ylabel <s>: label the y axis with "s"
