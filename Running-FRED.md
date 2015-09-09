@@ -51,7 +51,7 @@ printed on the screen, but can be saved to a file:
 
      % FRED parameter_file_name > LOG.txt
 
-### Example: running FRED
+#### Example: running FRED
 
 Use a text editor to create a `params` file that contains the lines:
 
@@ -71,7 +71,7 @@ Open the file `OUT/out1.txt` in a text editor to examine it.  The file
 often helpful if errors occur.
 
 
-### FRED command line options
+#### FRED command line options
 
 The FRED program takes up to three command line options:
 
@@ -92,7 +92,7 @@ to 1.
 
 If all arguments are missing, `paramfile` defaults to `params`. 
 
-### Exercise: using FRED command line options
+#### Exercise: using FRED command line options
 
 Try the following:
 
@@ -235,7 +235,7 @@ All the data associated with a job is stored in a database called `$FRED_HOME/RE
     fred_delete -k key       -- delete the job with given key
 ```
 
-### Example using fred_job
+#### Example using fred_job
 
 The `fred_job` command is used to create a FRED **job**, consisting of one or more FRED simulations that use the same parameters.  FRED jobs are identified by a **key** that the user selects to name the job.  The following command will create a FRED job that includes 5 runs of FRED with the parameters specified in the text file **params**:
 
