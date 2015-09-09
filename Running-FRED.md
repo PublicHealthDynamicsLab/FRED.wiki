@@ -2,6 +2,8 @@ FRED is usually run via the command line. (There are some experimental web inter
 
 **NOTE:** Throughout this document, "%" refers to the system prompt and is not part of the typed command.
 
+---
+
 ### Parameter Files
 
 FRED begin each run by reading in two plain-text **parameter files** that provide values that control the simulation:
@@ -29,6 +31,8 @@ Other parameter formats will be described in the **Parameters** section.
 
 If a parameter appears in both `defaults` and `params`, the value in `params`
 overrides the value in `defaults`.
+
+---
 
 ### Running FRED directly
 
@@ -70,7 +74,6 @@ Open the file `OUT/out1.txt` in a text editor to examine it.  The file
 `LOG.txt` contains log messages that show FRED in action. The LOG file is
 often helpful if errors occur.
 
-
 #### FRED command line options
 
 The FRED program takes up to three command line options:
@@ -111,6 +114,8 @@ Run FRED on file `params` with `run_number = 2`
 Run FRED on file `params.foo` with run number = 2 writing output files to directory `OUT.foo`:
 
     % FRED params.foo 2 OUT.foo
+
+---
 
 ### FRED commands
 
@@ -178,6 +183,8 @@ Some important fred commands are:
      fred_make_movie
 ```
 
+---
+
 #### `run_fred`
 
 The `run_fred` command performs multiple realizations (runs) in a local
@@ -208,9 +215,11 @@ The random seed for each run is set based on the both the seed value in
 the `params` file and on the run number, so a collection of FRED runs can
 be executed in any order with the same results.
 
-### Job Control
-
 **NOTE:** You will not normally use `run_fred` directly; instead, you will use the `fred_job` command (described next) which uses `run_fred` and also creates additional files that help you manage your work.  But it is a good idea to use `run_fred` when initially developing or debugging models.  If you have errors, check the LOG files in the OUT directory.
+
+---
+
+### Job Control
 
 #### `fred_job`
 
