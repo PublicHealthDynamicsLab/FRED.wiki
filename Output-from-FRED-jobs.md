@@ -13,7 +13,7 @@ fred_plot   -k key [options]   -- plot output from the given job (requires gnupl
 
 The last two commands provide access to a wealth of detailed data from the FRED job.
 
-### The fred_csv command
+#### `fred_csv`
 
 The `fred_csv` command creates a comma-separated file giving the values of FRED output variables for each day of the simulation.  If the job included multiple runs, you will get the mean and standard deviation for each variable, for each day.
 
@@ -28,24 +28,30 @@ fred_csv -k key [options] where options include:
 
 **Examples**
 
-_Collect the data from the job ex4 once it is completed:_
+First run some FRED simulations if you have not already done so:
+
 ```
-    % fred_csv -k ex4 > ex4.csv
-    % open ex4.csv
+    % fred_job -k test -n 5 > test.out &
+```
+
+_Collect the data from the job *test* once it is completed:_
+```
+    % fred_csv -k test > test.csv
+    % open test.csv
 ```
 The second command above will open the file using Excel.
 
 _Create a file with the data from a single run, for example, run 2:_
 ```
-    % fred_csv -k ex4 -r 2 > ex4_run2.csv
+    % fred_csv -k test -r 2 > test_run2.csv
 ```
 
 _Create a file with the time series for a single output variable, for example, the attack rate AR:_
 ```
-    % fred_csv -k ex4 -v AR > ex4_AR.csv
+    % fred_csv -k test -v AR > test_AR.csv
 ```
 
-### The fred_plot command
+#### `fred_plot`
 
 The `fred_plot` using gunplay to create plots from FRED jobs.  It uses `fred_csv` to obtain the data requested and then creates a gunplay script to plot the graph and optionally displays the result on the terminal.
  
@@ -81,34 +87,34 @@ usage: fred_plot -k key -v var [ options ], where options include:
 
 **Examples**
 
-_Create a plot of the attack rate AR for job ex4:_
+_Create a plot of the attack rate AR for job *test*:_
 ```
-% fred_plot -k ex4 -v AR
+% fred_plot -k test -v AR
 ```
 
 _Change the title:_
 ```
-% fred_plot -k ex4 -v AR -t "Influenza in Punxsutawney"
+% fred_plot -k test -v AR -t "Influenza in Punxsutawney"
 ```
 
 _Plot several variable at once:_
 ```
-% fred_plot -k ex4 -v S -v E -v I -v R -t "Influenza in Punxsutawney"
+% fred_plot -k test -v S -v E -v I -v R -t "Influenza in Punxsutawney"
 ```
 
 _Plot weekly incidence with errorbars:_
 ```
-% fred_plot -k ex4 -v C -w -t "Influenza in Punxsutawney" -e
+% fred_plot -k test -v C -w -t "Influenza in Punxsutawney" -e
 ```
 
 _Normalize to the population size, using weekly bar charts:_
 ```
-% fred_plot -k ex4 -v C -t "Influenza in Punxsutawney" -n -b -w
+% fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w
 ```
 
 _Use option "-a" to see individual runs:_
 ``` 
-% fred_plot -k ex4 -v C -a
+% fred_plot -k test -v C -a
 ```
 
 ### fred_plot output files
@@ -118,7 +124,7 @@ You can edit the gnuplot source file to change plot styles as needed.
 All the data from the FRED job needed is included within the gnuplot file.
 
 ```
-% fred_plot -k ex4 -v C
+% fred_plot -k test -v C
 fred_plot: source_file = plot-C.plt  image_file = plot-C.pdf
 
 % cat plot-C.plt
