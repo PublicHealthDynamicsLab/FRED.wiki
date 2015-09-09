@@ -254,6 +254,49 @@ fred_log    -k key       -- print the last few lines of the log file
 fred_find   -k key       -- print the location of the job files
 ```
 
+---
+
+#### `fred_status`
+
+`fred_status` prints to current status of the job:
+```
+% fred_status -k test
+FINISHED Wed Sep  9 12:48:38 2015
+```
+
+---
+
+#### `fred_log`
+
+`fred_log` prints the last few lines of the log file:
+```
+% fred_log -k test
+STARTED:  Wed Sep 9 12:48:32 2015
+FINISHED: Wed Sep 9 12:48:38 2015
+tail  LOG1:
+
+day 99 report population took 0.000067 seconds
+day 99 maxrss 79015936
+day 99 finished Wed Sep  9 12:48:34 2015
+DAY_TIMER day 99 took 0.000161 seconds
+
+
+FRED simulation complete. Excluding initialization, 100 days took 0.290909 seconds
+FRED finished Wed Sep  9 12:48:34 2015
+FRED took 1.110621 seconds
+```
+
+---
+
+#### `fred_find`
+
+`fred_find` shows the location of the directory containing the data for the job:
+```
+% fred_find -k test
+/Users/gref/FRED/RESULTS/JOB/6096
+```
+
+---
 
 Once a job is created, you cannot create the same job again. If you try, you get an error message:
 
