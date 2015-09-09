@@ -1,4 +1,4 @@
-- [[Home|Home.md]]
+- [[Home|Home]]
 - [[Installing FRED|Installation.md]]
   - [[Directories|Directories.md]]
   - [[Synthetic Populations|Synthetic_Populations.md]]
