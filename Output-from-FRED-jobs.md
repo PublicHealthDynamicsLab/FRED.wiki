@@ -91,7 +91,7 @@ _Create a plot of the attack rate AR:_
 ```
 % fred_plot -k test -v AR
 ```
-[[blob/master/images/plotAR1.pdf]]
+[[images/plotAR.png]]
 
 _Change the title:_
 ```
