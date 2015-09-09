@@ -1,6 +1,9 @@
 - [[Home|Home]]
 - [[Installing FRED|Installation]]
-  - [[Directories|Directories]]
+  - [[System Requirements|Installation#system-requirements]]
+  - [[Environmental Variables|Installation#environmental-variables]]
+  - [[Downloading FRED|Installation#downloading-fred]]
+  - [[Compiling FRED|Installation#compiling-fred]]
   - [[Synthetic Populations|Synthetic Populations]]
 - [[Running FRED|Running FRED]]
   - [[Parameter Files|Running FRED#parameter-files]]
@@ -12,4 +15,3 @@
 - [[Output from FRED jobs|Output from FRED jobs]]
 - [[Publications|Publications]]
 - [[License|License]]
-
