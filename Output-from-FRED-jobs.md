@@ -103,21 +103,25 @@ _Plot several variable at once:_
 ```
 % fred_plot -k test -v S -v E -v I -v R -t "Influenza in Punxsutawney"
 ```
+[[images/plot-S-E-I-R.png]]
 
 _Plot weekly incidence with errorbars:_
 ```
 % fred_plot -k test -v C -w -t "Influenza in Punxsutawney" -e
 ```
+[[images/plot-C.png]]
 
 _Normalize to the population size, using weekly bar charts:_
 ```
 % fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w
 ```
+[[images/plot-C2.png]]
 
 _Use option "-a" to see individual runs:_
 ``` 
 % fred_plot -k test -v C -a
 ```
+[[images/plot-C-a.png]]
 
 #### Editing the gnuplot files
 
