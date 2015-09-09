@@ -117,7 +117,7 @@ _Use option "-a" to see individual runs:_
 % fred_plot -k test -v C -a
 ```
 
-### fred_plot output files
+#### Editing the plot files
 
 `fred_plot` prints the name of the gnuplot source file and the image (pdf) file.
 You can edit the gnuplot source file to change plot styles as needed.
@@ -148,4 +148,3 @@ Day,WkDay,Date,Week,Year,Runs,N_mean,N_std,C_mean,C_std
 ...
 
 ```
-
