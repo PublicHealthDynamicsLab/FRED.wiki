@@ -118,7 +118,7 @@ FRED provides **commands** that facilitate performing several common simulation 
 FRED commands generally have the form `fred_xxx`. 
 
 
-### The fred_help command
+#### `fred_help`
 
 Use `fred_help` to list all the available FRED commands:
 
@@ -178,7 +178,7 @@ Some important fred commands are:
      fred_make_movie
 ```
 
-### The run_fred command
+#### `run_fred`
 
 The `run_fred` command performs multiple realizations (runs) in a local
 directory. Each run uses a distinct seed for the random number
@@ -210,7 +210,7 @@ be executed in any order with the same results.
 
 **NOTE:** You will not normally use `run_fred` directly; instead, you will use the `fred_job` command (described next) which uses `run_fred` and also creates additional files that help you manage your work.  But it is a good idea to use `run_fred` when initially developing or debugging models.  If you have errors, check the LOG files in the OUT directory.
 
-### The fred_job command
+#### `fred_job`
 
 A FRED **job** is a set of simulations that use the same parameters, except for the initial seed for the random number generator. Running multiple replications permits statistical analysis. To start a FRED job, use the command
 
