@@ -11,6 +11,13 @@ fred_csv    -k key             -- print a csv file with the FRED output variable
 fred_plot   -k key [options]   -- plot output from the given job (requires gnuplot)
 ```
 
+The following examples assume that we have already run a FRED job:
+
+```
+    % fred_job -k test -n 5 > test.out &
+```
+
+
 #### `fred_status`
 
 `fred_status` prints to current status of the job:
@@ -89,12 +96,6 @@ fred_csv -k key [options] where options include:
 ```
 
 **Examples**
-
-First run some FRED simulations if you have not already done so:
-
-```
-    % fred_job -k test -n 5 > test.out &
-```
 
 _Collect the data from the job once it is completed:_
 ```
