@@ -135,6 +135,16 @@ _Normalize to the population size, using weekly bar charts:_
 
 ---
 
+
+_Change the tic marks on x-axis to YEAR.WEEK format:_
+
+```
+% fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w --year 1
+```
+
+[[images/plot-C3.png]]
+
+---
 _Use option "-a" to see individual runs:_
 
 ``` 
@@ -142,6 +152,10 @@ _Use option "-a" to see individual runs:_
 ```
 
 [[images/plot-C-a.png]]
+
+Note: the thick line shows the mean value for each day.
+
+---
 
 #### Editing the gnuplot files
 
