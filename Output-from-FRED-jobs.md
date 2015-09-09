@@ -116,7 +116,7 @@ usage: fred_plot -k key -v var [ options ], where options include:
 [[images/plot-C.png]]
 ---
 
-**Normalize to the population size, using weekly bar charts:**
+**Normalize the incidence per 100,000 and use bar charts:**
 ```
 % fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w
 ```
