@@ -34,7 +34,7 @@ First run some FRED simulations if you have not already done so:
     % fred_job -k test -n 5 > test.out &
 ```
 
-_Collect the data from the job *test* once it is completed:_
+_Collect the data from the job once it is completed:_
 ```
     % fred_csv -k test > test.csv
     % open test.csv
@@ -87,7 +87,7 @@ usage: fred_plot -k key -v var [ options ], where options include:
 
 **Examples**
 
-_Create a plot of the attack rate AR for job *test*:_
+_Create a plot of the attack rate AR:_
 ```
 % fred_plot -k test -v AR
 ```
