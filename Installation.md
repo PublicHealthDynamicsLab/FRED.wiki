@@ -102,7 +102,7 @@ To make a local copy, go to your home directory and enter:
 
 This will create a directory called FRED with the current distribution.
 
-### Updating FRED
+#### Updating FRED
 
 Once you have cloned FRED using github, you can update to get the latest
 version as follows:
