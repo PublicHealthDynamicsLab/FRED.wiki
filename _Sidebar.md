@@ -3,7 +3,7 @@
   - [[Directories|Directories]]
   - [[Synthetic Populations|Synthetic Populations]]
 - [[Running FRED|Running FRED]]
-  - [[Runtime Parameters|Running FRED#run-time-parameters]]
+  - [[Parameter Files|Running FRED#parameter-files]]
   - [[Running FRED Directly|Running FRED#running-fred-directly]]
   - [[FRED Commands|Running FRED#fred-commands]]
     - [[fred_help|Running FRED#the-fred_help-command]]
