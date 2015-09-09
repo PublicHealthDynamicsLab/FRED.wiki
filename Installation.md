@@ -13,7 +13,7 @@ and requires that the following components be installed prior to use:
 - gnuplot (to make plots. optional)
 - ffmpeg (to make videos, optional)
 
-### System Requirements for Windows
+#### System Requirements for Windows
 
 FRED has also been tested on Windows running [Cygwin]
 (http://www.cygwin.com).
@@ -28,7 +28,7 @@ If using Cygwin, the following installation packages are recommended:
 - Shells
 - X11 
 
-### FRED Pre-installation checklist for OS X
+#### FRED Pre-installation checklist for OS X
 
 1. Add these lines to .bashrc:
 
@@ -88,7 +88,7 @@ If you have installed gnuplot, include the line
 
 Modify as needed to reflect the locations on your system.
 
-### Installing FRED
+### Downloading FRED
 
 FRED is available on github.com
 
