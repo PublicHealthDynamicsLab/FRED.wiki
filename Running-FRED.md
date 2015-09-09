@@ -208,6 +208,8 @@ The random seed for each run is set based on the both the seed value in
 the `params` file and on the run number, so a collection of FRED runs can
 be executed in any order with the same results.
 
+### Job Control
+
 **NOTE:** You will not normally use `run_fred` directly; instead, you will use the `fred_job` command (described next) which uses `run_fred` and also creates additional files that help you manage your work.  But it is a good idea to use `run_fred` when initially developing or debugging models.  If you have errors, check the LOG files in the OUT directory.
 
 #### `fred_job`
@@ -235,7 +237,7 @@ All the data associated with a job is stored in a database called `$FRED_HOME/RE
     fred_delete -k key       -- delete the job with given key
 ```
 
-#### Example using fred_job
+**Example using fred_job**
 
 The `fred_job` command is used to create a FRED **job**, consisting of one or more FRED simulations that use the same parameters.  FRED jobs are identified by a **key** that the user selects to name the job.  The following command will create a FRED job with key "test" that includes 5 runs of FRED with the parameters specified in the text file **params**:
 
@@ -297,6 +299,8 @@ FRED took 1.110621 seconds
 ```
 
 ---
+
+#### `fred_delete`
 
 Once a job is created, you cannot create the same job again. If you try, you get an error message:
 
