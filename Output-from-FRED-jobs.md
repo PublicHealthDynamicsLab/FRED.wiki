@@ -87,7 +87,7 @@ usage: fred_plot -k key -v var [ options ], where options include:
 
 **Examples**
 
-_Create a plot of the attack rate AR:_
+**Create a plot of the attack rate AR:**
 ```
 % fred_plot -k test -v AR
 ```
@@ -95,66 +95,48 @@ _Create a plot of the attack rate AR:_
 
 ---
 
-_Change the title:_
-
+**Change the title:**
 ```
 % fred_plot -k test -v AR -t "Influenza in Punxsutawney"
 ```
-
 [[images/plot-AR.png]]
-
 ---
 
-_Plot several variable at once:_
-
+**Plot several variable at once:**
 ```
 % fred_plot -k test -v S -v E -v I -v R -t "Influenza in Punxsutawney"
 ```
-
 [[images/plot-S-E-I-R.png]]
-
 ---
 
-_Plot weekly incidence with errorbars:_
-
+**Plot weekly incidence with errorbars:**
 ```
 % fred_plot -k test -v C -w -t "Influenza in Punxsutawney" -e
 ```
-
 [[images/plot-C.png]]
-
 ---
 
-_Normalize to the population size, using weekly bar charts:_
-
+**Normalize to the population size, using weekly bar charts:**
 ```
 % fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w
 ```
-
 [[images/plot-C2.png]]
-
 ---
 
 
-_Change the tic marks on x-axis to YEAR.WEEK format:_
-
+**Change the tic marks on x-axis to year-epiweek format:**
 ```
 % fred_plot -k test -v C -t "Influenza in Punxsutawney" -n -b -w --year 1
 ```
-
 [[images/plot-C3.png]]
-
 ---
-_Use option "-a" to see individual runs:_
 
+**Use option "-a" to see individual runs:**
 ``` 
 % fred_plot -k test -v C -a
 ```
-
 [[images/plot-C-a.png]]
-
 Note: the thick line shows the mean value for each day.
-
 ---
 
 #### Editing the gnuplot files
