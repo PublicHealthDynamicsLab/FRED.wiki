@@ -237,10 +237,10 @@ All the data associated with a job is stored in a database called `$FRED_HOME/RE
 
 #### Example using fred_job
 
-The `fred_job` command is used to create a FRED **job**, consisting of one or more FRED simulations that use the same parameters.  FRED jobs are identified by a **key** that the user selects to name the job.  The following command will create a FRED job that includes 5 runs of FRED with the parameters specified in the text file **params**:
+The `fred_job` command is used to create a FRED **job**, consisting of one or more FRED simulations that use the same parameters.  FRED jobs are identified by a **key** that the user selects to name the job.  The following command will create a FRED job with key "test" that includes 5 runs of FRED with the parameters specified in the text file **params**:
 
 ```
-    % fred_job -k ex4 -p params -n 5 > ex4.out &
+    % fred_job -k test -p params -n 5 > test.out &
 ```
 
 The "&" symbol runs the job in the background, so you can continue working in the terminal.
@@ -249,20 +249,23 @@ While the job is running, you can see its progress using the following commands:
 
 ```
     % fred_jobs              -- lists all FRED jobs along with their run status
-    % fred_status -k ex4     -- list the status of FRED job with key "ex4"
-    % fred_log -k ex4        -- shows the last few lines in the LOG file for job ex4
+    % fred_status -k test    -- list the status of FRED job with key "test"
+    % fred_log -k test       -- shows the last few lines in the LOG file for job "test"
 ```
 
 Once a job is created, you cannot create the same job again. If you try, you get an error message:
 
 ```
-    % fred_job -k ex4 -p params -n 5
-    fred_job: key ex4 already used.
+    % fred_job -k test -p params -n 5
+    fred_job: key test already used.
 ```
 
 To delete the job, use:
 
 ```
-    % fred_delete -k ex4
+    % fred_delete -k test
+or
+    % fred_delete -f -k test
+The latter version assumes you know what you're doing.
 ```
 
