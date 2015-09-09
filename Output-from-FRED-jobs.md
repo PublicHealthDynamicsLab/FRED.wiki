@@ -136,7 +136,9 @@ usage: fred_plot -k key -v var [ options ], where options include:
 % fred_plot -k test -v C -a
 ```
 [[images/plot-C-a.png]]
+
 Note: the thick line shows the mean value for each day.
+
 ---
 
 #### Editing the gnuplot files
