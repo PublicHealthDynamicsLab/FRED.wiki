@@ -97,6 +97,7 @@ _Change the title:_
 ```
 % fred_plot -k test -v AR -t "Influenza in Punxsutawney"
 ```
+[[images/plot-AR.png]]
 
 _Plot several variable at once:_
 ```
