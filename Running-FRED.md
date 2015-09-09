@@ -248,10 +248,12 @@ The "&" symbol runs the job in the background, so you can continue working in th
 While the job is running, you can see its progress using the following commands:
 
 ```
-    % fred_jobs              -- lists all FRED jobs along with their run status
-    % fred_status -k test    -- list the status of FRED job with key "test"
-    % fred_log -k test       -- shows the last few lines in the LOG file for job "test"
+fred_jobs                -- lists all FRED jobs along with their run status
+fred_status -k key       -- print the status of job
+fred_log    -k key       -- print the last few lines of the log file
+fred_find   -k key       -- print the location of the job files
 ```
+
 
 Once a job is created, you cannot create the same job again. If you try, you get an error message:
 
