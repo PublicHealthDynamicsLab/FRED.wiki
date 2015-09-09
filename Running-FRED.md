@@ -2,7 +2,7 @@ FRED is usually run via the command line. (There are some experimental web inter
 
 **NOTE:** Throughout this document, "%" refers to the system prompt and is not part of the typed command.
 
-### Run-time Parameters
+### Parameter Files
 
 FRED begin each run by reading in two plain-text **parameter files** that provide values that control the simulation:
 
