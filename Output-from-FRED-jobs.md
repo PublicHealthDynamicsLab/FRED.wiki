@@ -11,11 +11,15 @@ fred_csv    -k key             -- print a csv file with the FRED output variable
 fred_plot   -k key [options]   -- plot output from the given job (requires gnuplot)
 ```
 
+#### `fred_status`
+
 `fred_status` prints to current status of the job:
 ```
 % fred_status -k test
 FINISHED Wed Sep  9 12:48:38 2015
 ```
+
+#### `fred_log`
 
 `fred_log` prints the last few lines of the log file:
 ```
@@ -35,11 +39,15 @@ FRED finished Wed Sep  9 12:48:34 2015
 FRED took 1.110621 seconds
 ```
 
+#### `fred_find`
+
 `fred_find` shows the location of the directory containing the data for the job:
 ```
 % fred_find -k test
 /Users/gref/FRED/RESULTS/JOB/6096
 ```
+
+#### `fred_AR`
 
 `fred_AR` print of the mean and standard deviation of the attack rate (percent infected) over all the runs:
 ```
@@ -47,11 +55,15 @@ FRED took 1.110621 seconds
 49.498 0.37446
 ```
 
+#### `fred_R0`
+
 `fred_R0` print the mean and standard deviation of the observed R0:
 ```
 % fred_R0 -k test
 1.58 0.37683
 ```
+
+#### `fred_peak`
 
 `fred_peak` print of the mean and standard deviation for both the peak day and the daily incidence on the peak day:
 ```
