@@ -261,11 +261,9 @@ Once a job is created, you cannot create the same job again. If you try, you get
 ```
 
 To delete the job, use:
-
 ```
     % fred_delete -k test
 or
     % fred_delete -f -k test
-The latter version assumes you know what you're doing.
 ```
-
+The latter version assumes you know what you're doing.
