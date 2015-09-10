@@ -157,7 +157,10 @@ When all the jobs are complete, we can use `fred_plot` to compare the
 outputs of the jobs.
 
 ```
-% fred_plot –v C –b -n -w –t "Comparing Epidemics" -k R0=1.0 -k R0=1.5 -k R0=2.0 -k R0=2.5
+% fred_plot –v C –b -n -w -X 10 –t "Comparing Epidemics" -k R0=1.0 -k R0=1.5 -k R0=2.0 -k R0=2.5
 ```
 
+[[images/plot-sweep.png]]
+
+----
 
