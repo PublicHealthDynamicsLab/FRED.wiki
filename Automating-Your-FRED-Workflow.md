@@ -11,5 +11,14 @@ The `METHODS` file also helps to document the steps followed, as might be requir
 
 As an example, we create a `METHODS` file to capture the steps used in the **Parameter Sweeps** example.
 
+```
+% cat METHODS
 
+```
+
+With the above `METHODS` file, if you need to re-run the analysis, you can just type:
+
+```
+% METHODS > methods.out 
+```
 
