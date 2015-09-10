@@ -1,6 +1,4 @@
 
-### Running parameter sweeps
-
 A *parameter sweep* is a set of related FRED jobs in which one or more
 parameters are systematically varied, for example, changing the value of
 a control measure to see its effect.
