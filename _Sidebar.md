@@ -24,5 +24,6 @@
   - [[fred_csv|Output from FRED jobs#fred_csv]]
   - [[fred_plot|Output from FRED jobs#fred_plot]]
   - [[Editing the gnuplot files|Output from FRED jobs#editing-the-gnuplot-files]]
+- [[Parameter Sweeps]]
 - [[Publications|Publications]]
 - [[License|License]]
