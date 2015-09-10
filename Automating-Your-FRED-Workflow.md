@@ -40,6 +40,7 @@ echo
 echo METHODS finished `date`
 ```
 
+Note the use of the "-d 0" options in `fred_plot` to suppress the display of the plot on the screen.
 With the above `METHODS` file, if you need to re-run the analysis, you can just type:
 
 ```
