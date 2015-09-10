@@ -141,7 +141,7 @@ date
 
 **Note:** The jobs created by `fred_make_tasks`are assigned keys consisting of the concatenation of the sweep parameter values used in that job. For example, in task.R0=2.0 above, the key for the FRED job is "R0=2.0". 
 
-### Running a Parameter Sweep
+### Running the Tasks
 
 The task file is executable, so to run the parameter sweep, we can use
 the command line:
