@@ -7,10 +7,10 @@ a control measure to see its effect.
 
 The steps for running parameter sweeps are:
 
-1. Create a baseline parameter set that wil be shared by all jobs
-2. Create a configuration file that lists each parameter to be swept, along with its range of values
-3. Create a set of parameter files, one for each combination of the sweep parameter values.
-4. Create a set of FRED jobs, one for each of the parameter files
+1. Create a **baseline parameter set** that wil be shared by all jobs
+2. Create a sweep **configuration file** that lists each parameter to be swept, along with its range of values
+3. Generate a set of parameter files, one for each combination of the sweep parameter values.
+4. Generate a set of FRED jobs, one for each of the parameter files
 5. Run the jobs
 6. Analyze the output.
 
