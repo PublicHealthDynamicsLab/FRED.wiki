@@ -94,7 +94,7 @@ types of places is printed out in the Log file.
 **type:** INT  
 **definition:**
 ```
-If set, the output file info on daily incidence by age groups.  You get
+If set, the output file includes info on daily incidence by age groups.  You get
 different info depending on the value of the parameter.
 
 report_age_of_infection = 1
