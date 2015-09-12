@@ -221,9 +221,100 @@ For further details, see: Infection.cc.
 
 ---
 
-### Population Parameters
+### Population Selection Parameters
+
+The following parameters select the location that FRED simulates.
+
+**parameter:** `synthetic_population_id`  
+**default value:** `2010_ver1_42003`  
+**type:**  STRING  
+**definition:**
+```
+The synthetic_population_id parameter is the default determinant of the
+population files used in FRED.  The default value corresponds to
+Allegheny County Population (RTI 2010 Synthetic Population, Ver 1).
+
+For convenience, the parameters "fips", "city", "county", and "state",
+if set, will override the default, in that order of precedence.  That
+is, a specified FIPS code overrides a city name, which overrides county
+and so on.  In all cases, the name is ultimately transformed into a FIPS
+code.
+```
 
 ---
+
+**parameter:** `fips`  
+**default value:** `none`  
+**type:** STRING  
+**definition:**
+```
+If set, has highest precedence and overrides city, state and county. See
+explanation below.  The synthetic_population_id parameter is the default
+determinant of the population files used in FRED.  The parameters
+"fips", "city", "county", and "state", if set, will override the
+default, in that order of precedence.  That is, a FIPS code overrides a
+city name, which overrides county and so on.  In all cases, the name is
+ultimately transformed into a FIPS code.
+
+Example:
+fips = 42003
+
+```
+
+---
+
+**parameter:** `city`  
+**default value:** `none`  
+**type:** STRING  
+**definition:**
+```
+If set, overrides state and county.  Format is "name state_abbreviation".
+The synthetic_population_id parameter is the default determinant of the
+population files used in FRED.  The parameters "fips", "city", "county",
+and "state", if set, will override the default, in that order of
+precedence.  That is, a FIPS code overrides a city name, which overrides
+county and so on.  In all cases, the name is ultimately transformed into
+a FIPS code.
+
+Example:
+city = Pittsburgh PA
+```
+
+---
+
+**parameter:** `county`  
+**default value:** `none`  
+**type:** STRING  
+**definition:**
+```
+If set, overrides state.  Format is "name state_abbreviation".  The
+synthetic_population_id parameter is the default determinant of the
+population files used in FRED.  The parameters "fips", "city", "county",
+and "state", if set, will override the default, in that order of
+precedence.  That is, a FIPS code overrides a city name, which overrides
+county and so on.  In all cases, the name is ultimately transformed into
+a FIPS code.
+
+Example:
+county = Allegheny County, PA
+```
+
+---
+
+**parameter:** `state`  
+**default value:** `none`  
+**type:** STRING  
+**
+definition:**
+```
+The state format can be the state name or abbreviation, such as:
+state = New York
+or 
+state = NY
+```
+
+---
+
 
 ### Place Parameters
 
