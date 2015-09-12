@@ -160,24 +160,6 @@ Hosp: number of people infected in hospitals.
 
 ---
 
-**parameter:** `report_distance_of_infection`  
-**default value**: `0`  
-**type:** INT  
-**definition:**
-```
-```
-
----
-
-**parameter:** `report_presenteeism`  
-**default value**: 0  
-**type:** INT  
-**definition:**
-```
-```
-
----
-
 **parameter:** `report_generation time`  
 **default value**: `0`  
 **type:** INT  
@@ -213,19 +195,10 @@ The output variable for gneration time is "Tg".
 **type:** INT  
 **definition:**
 ```
-If set, the putput file contains a daily report of incidence based on
-the household of each infected person.  The ourpur variable is
+If set, the output file contains a daily report of incidence based on
+the household of each infected person.  The output variable is
 "County_NNNNN", where NNNNN is the five digit FIPS code for the county.
 For example, County_42003 for the incidence of Allegheny County, PA.
-```
-
----
-
-**parameter:** `report_incidence_by_census_tract`  
-**default value**: `0`  
-**type:** INT  
-**definition:**
-```
 ```
 
 ---
@@ -244,33 +217,6 @@ DAY DISEASE_ID HOST_ID HOST_AGE INFECTOR_ID INFECTOR_AGE PLACE_ID
 
 If track_infection_events > 1, additional data is written on each line.
 For further details, see: Infection.cc.
-```
-
----
-
-**parameter:** `track_age_distribution`  
-**default value**: `0`  
-**type:** INT  
-**definition:**
-```
-```
-
----
-
-**parameter:** `track_household_distribution`  
-**default value**: `0`  
-**type:** INT  
-**definition:**
-```
-```
-
----
-
-**parameter:** `track_network_stats`  
-**default value**: 0  
-**type:** INT  
-**definition:**
-```
 ```
 
 ---
