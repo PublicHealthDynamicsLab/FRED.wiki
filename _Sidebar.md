@@ -26,5 +26,6 @@
   - [[Editing the gnuplot files|Output from FRED jobs#editing-the-gnuplot-files]]
 - [[Parameter Sweeps]]
 - [[Automating Your FRED Workflow]]
+- [[Parameters]]
 - [[Publications]]
 - [[License]]
