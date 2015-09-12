@@ -1,11 +1,14 @@
 ---
 
-PARAM NAME: `days`
-```
-DEFAULT VALUE: 240
-TYPE: int
+**parameter:** `days`
 
-DEFINITION: The number of days in a single simulation run. FRED runs for
+**default value**: `240`
+
+**type:** INT
+
+**definition:**
+```
+ The number of days in a single simulation run. FRED runs for
 the given number of days regardless of the epidemic state (that is, FRED
 does not stop early if no one is currently infected.)
 
@@ -13,24 +16,30 @@ does not stop early if no one is currently infected.)
 
 ---
 
-PARAM NAME: `start_date`
-```
-DEFAULT VALUE: 2012-01-02
-TYPE: string
+**parameter:** `start_date`
 
-DEFINITION: The calendar date used as the start date for each simularion
+**default value**: `2012-01-02`
+
+**type:** STRING
+
+**definition:**
+```
+ The calendar date used as the start date for each simularion
 run. The format is YYYY-MM-DD.
 
 ```
 
 ---
 
-PARAM NAME: `seed`
-```
-DEFAULT VALUE: 123456
-TYPE: int
+**parameter:** `seed`
 
-DEFINITION: The seed for the random number generator. The seed values
+**default value**: `123456`
+
+**type:** INT
+
+**definition:**
+```
+ The seed for the random number generator. The seed values
 for all runs of the simulation are based on the initial seed and the run
 number, and are independent of the number of random numbers generated in
 other runs.
@@ -41,36 +50,45 @@ The user should not normally have to change the seed value.
 
 ---
 
-PARAM NAME: `verbose`
-```
-DEFAULT VALUE: 1
-TYPE: int
+**parameter:** `verbose`
 
-DEFINITION: If set, print information for monitoring system progress to
+**default value**: `1`
+
+**type:** INT
+
+**definition:**
+```
+ If set, print information for monitoring system progress to
 the LOG file. Higher values produce more (probably too much) output.
 
 ```
 
 ---
 
-PARAM NAME: `debug`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `debug`
 
-DEFINITION: If set, print verbose debugging output to stdout. Higher
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
+ If set, print verbose debugging output to stdout. Higher
 values produce more output.
 
 ```
 
 ---
 
-PARAM NAME: `outdir`
-```
-DEFAULT VALUE: OUT
-TYPE: string
+**parameter:** `outdir`
 
-DEFINITION: The directory containing the output files. If the string
+**default value**: `OUT`
+
+**type:** STRING
+
+**definition:**
+```
+ The directory containing the output files. If the string
 beings with "/" it is interpreted as an absolute path. If it begins with
 "$FRED_HOME/", it is relative the ${FRED_HOME} directory. Otherwise, it
 is relative to the current working directory.
@@ -79,24 +97,30 @@ is relative to the current working directory.
 
 ---
 
-PARAM NAME: `quality_control`
-```
-DEFAULT VALUE: 1
-TYPE: int
+**parameter:** `quality_control`
 
-DEFINITION: If set, information about the size and age distribution for
+**default value**: `1`
+
+**type:** INT
+
+**definition:**
+```
+ If set, information about the size and age distribution for
 the various types of places is printed out in the Log file.
 
 ```
 
 ---
 
-PARAM NAME: `report_age_of_infection`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `report_age_of_infection`
 
-DEFINITION: If set, the output file info on daily incidence by age
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
+ If set, the output file info on daily incidence by age
 groups.  You get different info depending on the value of the parameter.
 
 report_age_of_infection = 1
@@ -143,12 +167,15 @@ which give the daily counts per 100,000 people in each yearly age group.
 
 ---
 
-PARAM NAME: `report_place_of_infection`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `report_place_of_infection`
 
-DEFINITION: If set to 1, the output file contains the daily incidence
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
+ If set to 1, the output file contains the daily incidence
 count by place of infection, including the following:
 
 X: number of people externally infected (seeds).
@@ -164,32 +191,39 @@ Hosp: number of people infected in hospitals.
 
 ---
 
-PARAM NAME: `report_distance_of_infection`
+**parameter:** `report_distance_of_infection`
+
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
 ```
-DEFAULT VALUE: 0
-TYPE: int
-DEFINITION:
-
-```
-
----
-
-PARAM NAME: `report_presenteeism`
-```
-DEFAULT VALUE: 0
-TYPE: int
-DEFINITION:
-
 ```
 
 ---
 
-PARAM NAME: `report_generation time`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `report_presenteeism`
 
-DEFINITION: If set to 1, the output file contains the mean generation
+**default value**: 0
+
+**type:** INT
+
+**definition:**
+```
+```
+
+---
+
+**parameter:** `report_generation time`
+
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
+ If set to 1, the output file contains the mean generation
 time for all infections occurring on the given day.  The generation time
 (or serial interval) is defined as the number of days between the
 infection of the infector and the current infectee.
@@ -201,12 +235,15 @@ The output variable for gneration time is "Tg".
 
 ---
 
-PARAM NAME: `report_serial_interval`
-```
-DEFAULT VALUE: 0 
-TYPE: int
+**parameter:** `report_serial_interval`
 
-DEFINITION: If set to 1, the output file contains the mean generation
+**default value**: `0 `
+
+**type:** INT
+
+**definition:**
+```
+ If set to 1, the output file contains the mean generation
 time for all infections occurring on the given day.  The generation time
 (or serial interval) is defined as the number of days between the
 infection of the infector and the current infectee.
@@ -217,12 +254,15 @@ The output variable for gneration time is "Tg".
 
 ---
 
-PARAM NAME: `report_incidence_by_county`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `report_incidence_by_county`
 
-DEFINITION: If set, the putput file contains a daily report of incidence
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
+ If set, the putput file contains a daily report of incidence
 based on the household of each infected person.  The ourpur variable is
 "County_NNNNN", where NNNNN is the five digit FIPS code for the county.
 For example, County_42003 for the incidence of Allegheny County, PA.
@@ -231,22 +271,27 @@ For example, County_42003 for the incidence of Allegheny County, PA.
 
 ---
 
-PARAM NAME: `report_incidence_by_census_tract`
-```
-DEFAULT VALUE: 0
-TYPE: int
-DEFINITION:
+**parameter:** `report_incidence_by_census_tract`
 
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
+```
 ```
 
 ---
 
-PARAM NAME: `track_infection_events`
-```
-DEFAULT VALUE: 0
-TYPE: int
+**parameter:** `track_infection_events`
 
-DEFINITION: If set, then a file called infections<n>.txt is created for
+**default value**: 0
+
+**type:** INT
+
+**definition:**
+```
+ If set, then a file called infections<n>.txt is created for
 run <n>.  This file contains one line per disease transmission event,
 showing the id of the infector, the infectee, and various other
 information.  The format for the infections file is:
@@ -260,32 +305,40 @@ For further details, see: Infection.cc.
 
 ---
 
-PARAM NAME: `track_age_distribution`
+**parameter:** `track_age_distribution`
+
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
 ```
-DEFAULT VALUE: 0
-TYPE: int
-
-DEFINITION: 
-
-```
-
----
-
-PARAM NAME: `track_household_distribution`
-```
-DEFAULT VALUE: 0
-TYPE: int
-DEFINITION:
+ 
 
 ```
 
 ---
 
-PARAM NAME: `track_network_stats`
+**parameter:** `track_household_distribution`
+
+**default value**: `0`
+
+**type:** INT
+
+**definition:**
 ```
-DEFAULT VALUE: 0
-TYPE: int
-DEFINITION:
+```
+
+---
+
+**parameter:** `track_network_stats`
+
+**default value**: 0
+
+**type:** INT
+
+**definition:**
+```
 
 ```
 
