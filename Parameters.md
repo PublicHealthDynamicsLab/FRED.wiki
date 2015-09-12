@@ -258,8 +258,10 @@ ultimately transformed into a FIPS code.
 
 Example:
 fips = 42003
-
 ```
+
+**For a complete list of recognized fips codes, see the file
+`FRED/input_files/countries/usa/fips_county_state.txt`
 
 ---
 
