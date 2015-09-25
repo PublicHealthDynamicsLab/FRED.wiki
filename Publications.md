@@ -11,7 +11,7 @@ Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton 
 Kumar S, Piper K, Galloway DD, Hadler JL, and Grefenstette JJ. 
 Is population structure sufficient to generate area-level inequalities in influenza rates? An examination using agent-based models
 <em>BMC Public Health</em>, 2015 Sep 23;15(1):947.  doi:10.1186/s12889-015-2284-2.
-PubMed PMID: [26400564](http://www.ncbi.nlm.nih.gov/pubmed/26400564). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/PMID26400564)
+PubMed PMID: [26400564](http://www.ncbi.nlm.nih.gov/pubmed/26400564). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/?pmid=26400564)
 
 Liu F, Enanoria WT, Zipprich J, Blumberg S, Harriman K, Ackley SF, Wheaton WD, Allpress JL, Porco TC. The role of vaccination coverage, individual behaviors, and the public health response in the control of measles epidemics: an agent-based simulation for California. BMC Public Health. 2015 May 1;15(1):447. [Epub ahead of print] PubMed PMID: [25928152](http://www.ncbi.nlm.nih.gov/pubmed/25928152).
 
@@ -21,7 +21,7 @@ Lukens S, DePasse J, Rosenfeld R, Ghedin E, Mochan E, Brown ST, Grefenstette J, 
 
 **2013**
 
-Kumar S, Grefenstette JJ, Galloway DD, Albert SM, and Burke DS. Policies to reduce influenza in the workplace: Impact assessments using an agent-based model. Am J Public Health, 2013 Aug;103(8):1406-11. doi: 10.2105/AJPH.2013.301269. Epub 2013 Jun 13. PubMed PMID: [23763426](http://www.ncbi.nlm.nih.gov/pubmed/23763426). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/PMID23763426)
+Kumar S, Grefenstette JJ, Galloway DD, Albert SM, and Burke DS. Policies to reduce influenza in the workplace: Impact assessments using an agent-based model. Am J Public Health, 2013 Aug;103(8):1406-11. doi: 10.2105/AJPH.2013.301269. Epub 2013 Jun 13. PubMed PMID: [23763426](http://www.ncbi.nlm.nih.gov/pubmed/23763426). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/?pmid=23763426)
 
 Grefenstette JJ, Brown ST, Rosenfeld R, Depasse J, Stone NT, Cooley PC, Wheaton WD, Fyshe A, Galloway DD, Sriram A, Guclu H, Abraham T, Burke DS. FRED (A Framework for Reconstructing Epidemic Dynamics): An open-source software system for modeling infectious diseases and control strategies using census-based populations. BMC Public Health, 2013 Oct;13(1), 940. doi: 10.1186/1471-2458-13-940. PubMed PMID: [24103508](http://www.ncbi.nlm.nih.gov/pubmed/24103508). [Publication data.](http://fred.publichealth.pitt.edu/pubdata/PMID24103508)
 
