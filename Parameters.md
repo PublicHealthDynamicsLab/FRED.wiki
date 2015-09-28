@@ -403,10 +403,10 @@ influenza_natural_history = basic
 
 ---
 
-**parameter:** `xxx_days_latent`
-**default value**: None
-**type:** vector CDF
-**definition:**
+**parameter:** `xxx_days_latent`  
+**default value**: None  
+**type:** vector CDF  
+**definition:**  
 ```
 The distribution of latency duration, expressed as a cumulative
 distribution function (CDF).  The first value is the size of the CDF and
@@ -424,10 +424,10 @@ period of 1 day, and 20% will have an incubation of 2 days.
 
 ---
 
-**parameter:** `xxx_days_infectious`
-**default value**: None
-**type:** vector CDF
-**definition:**
+**parameter:** `xxx_days_infectious`  
+**default value**: None  
+**type:** vector CDF  
+**definition:**  
 ``
 The distribution of the duration of infectiousness, expressed as a
 cumulative distribution function (CDF).  The first value is the size of
@@ -446,10 +446,10 @@ days, and 10% will be infectious for 6 days.
 
 ---
 
-**parameter:** `xxx_probability_of_symptoms`
-**default value**: 1.0
-**type:** REAL
-**definition:**
+**parameter:** `xxx_probability_of_symptoms`  
+**default value**: 1.0  
+**type:** REAL  
+**definition:**  
 ```
 The probability that an infected person will develop symptoms.
 
@@ -460,36 +460,42 @@ people.
 ```
 Example:
 ```
-influenza_probabiility_of_symptoms = 0.67
+influenza_probability_of_symptoms = 0.67
 ```
 
 ---
 
-**parameter:** `xxx_prob_symptoms_age_groups`
-**default value**: None
-**type:** INT
+**parameter:** `xxx_prob_symptoms_age_groups`  
+**default value**: 0
+**type:** vector of real values
 **definition:**
 ```
-
+The probability that an infected person of a given age group will
+develop symptoms.  If this is set, it overrides the single values
+probability_of_symptoms parameter above.
 ```
-Example:
-```
- = 1 120
-```
-
----
 
 **parameter:** `xxx_prob_symptoms_values`
-**default value**: None
-**type:** INT
+**default value**: 0
+**type:** vector of real values
 **definition:**
 ```
-
+The probabilities associated with the xxx_prob_symptoms_age_groups.
 ```
+
 Example:
 ```
- = 1 0.0
+influenza_prob_symptoms_age_group = 2 10 120
+influenza_prob_symptoms_values = 2 0.9 0.5
+
+This means that people between 0 and 10 years of age have a 90% chance
+of developing symptoms, and people between 10 and 120 years of age have
+a 50% chance of developing symptoms. (These values are for illustration
+purposes only.)
+
 ```
+
+---
 
 ### TRANSMISSION PARAMETERS
 
