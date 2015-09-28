@@ -406,8 +406,6 @@ The following parameters control overnight travel in FRED.
 
 ---
 
----
-
 **parameter:** `enable_travel`  
 **default value:** `0`  
 **type:** INT  
@@ -415,8 +413,6 @@ The following parameters control overnight travel in FRED.
 ```
 If non-zero, enable long-distance overnight travel. 
 ```
-
----
 
 ---
 
@@ -451,7 +447,7 @@ Age groups that may have distinct travel probabilities.
 
 **parameter:** `travel_age_prob_values`  
 **default value:** `9 0.05 0.12 0.10 0.30 0.17 0.14 0.07 0.05 0.00`  
-**type:** INT  
+**type:** VECTOR OF REALS  
 **definition:**
 ```
 Travel probability for each age group.
@@ -461,7 +457,7 @@ Travel probability for each age group.
 
 **parameter:** `min_travel_distance`  
 **default value:** `100.0`  
-**type:** INT  
+**type:** REAL  
 **definition:**
 ```
 Minimum distance traveled for overnight trips (in km).
@@ -471,7 +467,7 @@ Minimum distance traveled for overnight trips (in km).
 
 **parameter:** `travel_hub_file`  
 **default value:** `$FRED_HOME/input_files/countries/usa/msa_hubs.txt`  
-**type:** INT  
+**type:** STRING  
 **definition:**
 ```
 List of travel hubs based on US air travel.
@@ -481,7 +477,7 @@ List of travel hubs based on US air travel.
 
 **parameter:** `trips_per_day_file`  
 **default value:** `$FRED_HOME/input_files/countries/usa/trips_per_day.txt`  
-**type:** INT  
+**type:** STRING  
 **definition:**
 ```
 Matrix of trips per day between hubs.
