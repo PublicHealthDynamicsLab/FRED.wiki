@@ -474,14 +474,11 @@ starting with day 0.
 ```
 
 Example:
-
 ```
-
 influenza_days_latent = 3       0.0 0.8 1.0
 
 This specifies that 80% of infected individuals will have an incubation
 period of 1 day, and 20% will have an incubation of 2 days.
-
 
 ```
 
@@ -501,11 +498,8 @@ day, starting with day 0.
 
 ```
 
-
 Example:
-
 ```
-
 influenza_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 
 This specifies that 30% of infected individuals will be infectious for 3
@@ -527,18 +521,14 @@ The probability that an infected person will develop symptoms.
 
 ```
 
-
 Example:
-
 ```
-
 influenza_probability_of_symptoms = 0.67
 
 This means that 67% of individual who are infected will develop
 symptoms.
 
 ```
-
 
 ---
 
@@ -584,7 +574,7 @@ purposes only.)
 
 ---
 
-**Transmission Parameters**
+#### Transmission Parameters
 
 ---
 
@@ -633,7 +623,7 @@ symptomatic person.
 
 ---
 
-**Immunity Parameters**
+#### Immunity Parameters
 
 ---
 
@@ -717,16 +707,14 @@ value of 0 means permanent immunity after infection.
 ```
 
 
-**Optional Features**
+#### Optional Disease Parameters
 
 
 ```
-
 influenza_infectivity_threshold = 0.0 
 influenza_symptomaticity_threshold = 0.0 
 influenza_evolution = 0 
 influenza_enable_case_fatality = 0 
-
 ```
 
 ---
