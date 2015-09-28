@@ -360,10 +360,10 @@ We first list the required parameters:
 
 ---
 
-**parameter:** `disease_names` 
-**default value**: `1 influenza` 
-**type:** VECTOR 
-**definition:** 
+**parameter:** `disease_names`  
+**default value**: `1 influenza`  
+**type:** VECTOR  
+**definition:**  
 ```
 The list of diseases to be included in the current FRED simulation.  The
 first value indicates the number of diseases. This is followed by the
@@ -383,10 +383,10 @@ and other disease descriptors.
 
 ---
 
-**parameter:** `xxx_natural_history_model` 
-**default value**: `basic` 
-**type:** STRING 
-**definition:** 
+**parameter:** `xxx_natural_history_model`  
+**default value**: `basic`  
+**type:** STRING  
+**definition:**  
 ```
 The basic natural history model includes an incubation period and a
 symptomatic period.  The infectious period is assumed to be the same as
