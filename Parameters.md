@@ -402,6 +402,91 @@ state = NY
 
 ### Travel Parameters
 
+The following parameters control overnight travel in FRED.
+
+---
+
+---
+
+**parameter:** `enable_travel`  
+**default value:** `0`  
+**type:** INT  
+**definition:**
+```
+If non-zero, enable long-distance overnight travel. 
+```
+
+---
+
+---
+
+**parameter:** `travel_duration`  
+**default value:** `9 0 0.2 0.4 0.6 0.67 0.74 0.81 0.9 1.0`  
+**type:** VECTOR CDF
+**definition:**
+```
+Distribution of trip duration in days.
+
+The default values corresponds to the following probabilities:
+Duration    Prob
+1	    0.2
+2	    0.2
+3	    0.2
+4	    0.07
+5	    0.07
+6	    0.07
+7	    0.09
+8	    0.1
+```
+
+---
+
+**parameter:** `travel_age_prob_age_groups`  
+**default value:** `9 16 25 35 45 55 65 75 85 120`  
+**type:** VECTOR CDF  
+**definition:**
+```
+Age groups that may have distinct travel probabilities.
+```
+
+**parameter:** `travel_age_prob_values`  
+**default value:** `9 0.05 0.12 0.10 0.30 0.17 0.14 0.07 0.05 0.00`  
+**type:** INT  
+**definition:**
+```
+Travel probability for each age group.
+```
+
+---
+
+**parameter:** `min_travel_distance`  
+**default value:** `100.0`  
+**type:** INT  
+**definition:**
+```
+Minimum distance traveled for overnight trips (in km).
+```
+
+---
+
+**parameter:** `travel_hub_file`  
+**default value:** `$FRED_HOME/input_files/countries/usa/msa_hubs.txt`  
+**type:** INT  
+**definition:**
+```
+List of travel hubs based on US air travel.
+```
+
+---
+
+**parameter:** `trips_per_day_file`  
+**default value:** `$FRED_HOME/input_files/countries/usa/trips_per_day.txt`  
+**type:** INT  
+**definition:**
+```
+Matrix of trips per day between hubs.
+```
+
 ---
 
 ### Disease Parameters
