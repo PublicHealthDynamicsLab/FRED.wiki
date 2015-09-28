@@ -257,6 +257,10 @@ For further details, see: Infection.cc.
 
 ```
 
+---
+
+
+### Visualization Parameters
 
 ---
 
@@ -371,32 +375,31 @@ state = NY
 
 ---
 
-
 ### Place Parameters
 
 ---
 
-### Visualization Parameters
+#### Household Parameters
 
 ---
 
-### Epidemic Initialization Parameters
+#### Neighborhood Parameters
 
 ---
 
-### School Parameters
+#### School Parameters
 
 ---
 
-### Workplace Parameters
+#### Workplace Parameters
 
 ---
 
-### Hospital Parameters
+#### Hospital Parameters
 
 ---
 
-### Group Quarters Parameters
+#### Group Quarters Parameters
 
 ---
 
@@ -800,6 +803,10 @@ influenza_enable_case_fatality = 0
 
 ---
 
+### Epidemic Initialization Parameters
+
+---
+
 ### Vaccine Parameters
 
 ---
@@ -819,5 +826,3 @@ influenza_enable_case_fatality = 0
 ### HAZEL Parameters
 
 ---
-
- 
