@@ -352,6 +352,334 @@ state = NY
 
 ### Disease Parameters
 
+Each new disease requires a set of required parameters to describe the
+disease. There are also optional parameters that enable various features
+in FRED.
+
+We first list the required parameters:
+
+---
+
+**parameter:** `disease_names`
+**default value**: `1 influenza`
+**type:** VECTOR
+**definition:**
+```
+The list of diseases to be included in the current FRED simulation.  The
+first value indicates the number of diseases. This is followed by the
+list of disease names.
+```
+Example:
+```
+disease_names = 1 influenza
+```
+---
+
+**Natural History Parameters**
+
+The Natural History parameters describe the distributions for the
+infectious and symtomatic periods, as well as the case fatality rates
+and other disease descriptors.
+
+---
+
+**parameter:** `xxx_natural_history_model`
+**default value**: `basic`
+**type:** STRING
+**definition:**
+```
+The basic natural history model includes an incubation period and a
+symptomatic period.  The infectious period is assumed to be the same as
+the symptomatic period.
+
+Note: Individual can still be asymptomatic and infectious, as described
+below.
+
+```
+Example:
+```
+influenza_natural_history = basic
+```
+
+---
+
+**parameter:** `xxx_days_latent`
+**default value**: None
+**type:** vector CDF
+**definition:**
+```
+The distribution of latency duration, expressed as a cumulative
+distribution function (CDF).  The first value is the size of the CDF and
+the remaining values are the cumulative probability for each day,
+starting with day 0.
+```
+Example:
+```
+influenza_days_latent = 3       0.0 0.8 1.0
+
+This specifies that 80% of infected individuals will have an incubation
+period of 1 day, and 20% will have an incubation of 2 days.
+
+```
+
+---
+
+**parameter:** `xxx_days_infectious`
+**default value**: None
+**type:** vector CDF
+**definition:**
+``
+The distribution of the duration of infectiousness, expressed as a
+cumulative distribution function (CDF).  The first value is the size of
+the CDF and the remaining values are the cumulative probability for each
+day, starting with day 0.
+```
+Example:
+```
+influenza_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
+
+This specifies that 30% of infected individuals will be infectious for 3
+days, 40% will be infectious for 4 days, 20% will be infectious for 5
+days, and 10% will be infectious for 6 days.
+
+```
+
+---
+
+**parameter:** `xxx_probability_of_symptoms`
+**default value**: 1.0
+**type:** REAL
+**definition:**
+```
+The probability that an infected person will develop symptoms.
+
+Note: even if a person does not develop symptoms, they may still be
+infectious, using the same infectious period distribution as symptomatic
+people.
+
+```
+Example:
+```
+influenza_probabiility_of_symptoms = 0.67
+```
+
+---
+
+**parameter:** `xxx_prob_symptoms_age_groups`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 120
+```
+
+---
+
+**parameter:** `xxx_prob_symptoms_values`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 0.0
+```
+
+### TRANSMISSION PARAMETERS
+
+---
+
+**parameter:** `xxx_transmission_mode`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = respiratory
+```
+
+---
+
+**parameter:** `xxx_transmissibility`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1
+```
+
+---
+
+**parameter:** `xxx_symp_infectivity`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1.0
+```
+
+---
+
+**parameter:** `xxx_asymp_infectivity`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0.5
+```
+
+### IMMUNITY PARAMETERS
+
+---
+
+**parameter:** `xxx_residual_immunity_age_groups`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 120
+```
+
+---
+
+**parameter:** `xxx_residual_immunity_values`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 0.0
+```
+
+---
+
+**parameter:** `xxx_infection_immunity_age_groups`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 120
+```
+
+---
+
+**parameter:** `xxx_infection_immunity_values`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 1 1.0
+```
+
+---
+
+**parameter:** `xxx_immunity_loss_rate`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0
+```
+
+### OPTIONAL FEATURES
+
+---
+
+**parameter:** `xxx_infectivity_threshold`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0.0
+```
+
+---
+
+**parameter:** `xxx_symptomaticity_threshold`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0.0
+```
+
+---
+
+**parameter:** `xxx_evolution`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0
+```
+
+---
+
+**parameter:** `xxx_enable_case_fatality`
+**default value**: None
+**type:** INT
+**definition:**
+```
+
+```
+Example:
+```
+ = 0
+```
+
+
 ---
 
 ### Vaccine Parameters
