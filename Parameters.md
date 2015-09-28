@@ -360,10 +360,10 @@ We first list the required parameters:
 
 ---
 
-**parameter:** `disease_names`
-**default value**: `1 influenza`
-**type:** VECTOR
-**definition:**
+**parameter:** `disease_names` 
+**default value**: `1 influenza` 
+**type:** VECTOR 
+**definition:** 
 ```
 The list of diseases to be included in the current FRED simulation.  The
 first value indicates the number of diseases. This is followed by the
@@ -383,10 +383,10 @@ and other disease descriptors.
 
 ---
 
-**parameter:** `xxx_natural_history_model`
-**default value**: `basic`
-**type:** STRING
-**definition:**
+**parameter:** `xxx_natural_history_model` 
+**default value**: `basic` 
+**type:** STRING 
+**definition:** 
 ```
 The basic natural history model includes an incubation period and a
 symptomatic period.  The infectious period is assumed to be the same as
@@ -621,65 +621,16 @@ Example:
  = 0
 ```
 
-### OPTIONAL FEATURES
-
 ---
 
-**parameter:** `xxx_infectivity_threshold`
-**default value**: None
-**type:** INT
-**definition:**
-```
+**Optional Features**
 
 ```
-Example:
+xxx_infectivity_threshold = 0.0 
+xxx_symptomaticity_threshold = 0.0 
+xxx_evolution = 0 
+xxx_enable_case_fatality = 0 
 ```
- = 0.0
-```
-
----
-
-**parameter:** `xxx_symptomaticity_threshold`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 0.0
-```
-
----
-
-**parameter:** `xxx_evolution`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 0
-```
-
----
-
-**parameter:** `xxx_enable_case_fatality`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 0
-```
-
-
 ---
 
 ### Vaccine Parameters
