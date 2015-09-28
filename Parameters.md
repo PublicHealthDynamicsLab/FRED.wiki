@@ -443,7 +443,7 @@ days, and 10% will be infectious for 6 days.
 ---
 
 **parameter:** `influenza_probability_of_symptoms`  
-**default value**: 0.67
+**default value**: 0.67  
 **type:** REAL  
 **definition:**  
 ```
@@ -464,19 +464,19 @@ This means that 67% of individual infected will develop symptoms.
 ---
 
 **parameter:** `influenza_prob_symptoms_age_groups`  
-**default value**: 0
-**type:** Vector of real values
-**definition:**
+**default value**: 0  
+**type:** Vector of real values  
+**definition:**  
 ```
 The probability that an infected person of a given age group will
 develop symptoms.  If this is set, it overrides the single values
 probability_of_symptoms parameter above.
 ```
 
-**parameter:** `influenza_prob_symptoms_values`
-**default value**: 0
-**type:** Vector of real values
-**definition:**
+**parameter:** `influenza_prob_symptoms_values`  
+**default value**: 0  
+**type:** Vector of real values  
+**definition:**  
 ```
 The probabilities associated with the influenza_prob_symptoms_age_groups.
 ```
@@ -523,7 +523,7 @@ disease. Higher values correspond to higher values for R0.
 ---
 
 **parameter:** `influenza_asymp_infectivity`  
-**default value**: 0.5
+**default value**: 0.5  
 **type:** REAL  
 **definition:**  
 ```
@@ -533,7 +533,7 @@ symptomatic person.
 
 ---
 
-**Immunity Parameters***
+**Immunity Parameters**
 
 ---
 
@@ -545,10 +545,10 @@ symptomatic person.
 The age groups that may have different prior immunity.
 ```
 
-**parameter:** `influenza_residual_immunity_values`
-**default value**: 0
-**type:** Vector of real values
-**definition:**
+**parameter:** `influenza_residual_immunity_values`  
+**default value**: 0  
+**type:** Vector of real values  
+**definition:**  
 ```
 The probability that a person of a given age group will have residual
 (prior) immunity.
@@ -575,10 +575,10 @@ The age groups that may have different probability of immunity as the
 result of infection.
 ```
 
-**parameter:** `influenza_infection_immunity_values`
-**default value**: 1 1.0
+**parameter:** `influenza_infection_immunity_values`  
+**default value**: 1 1.0  
 **type:** Vector of real values  
-**definition:**
+**definition:**  
 ```
 The probability that a person of given age group will have immunity as
 the result of infection.
