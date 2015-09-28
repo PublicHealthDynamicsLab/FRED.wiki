@@ -356,6 +356,10 @@ Each new disease requires a set of required parameters to describe the
 disease. There are also optional parameters that enable various features
 in FRED.
 
+The parameters below include the default parameters for influenza.  To
+define another disease, substitue the other disease name for
+`influenza`.
+
 We first list the required parameters:
 
 ---
@@ -369,10 +373,7 @@ The list of diseases to be included in the current FRED simulation.  The
 first value indicates the number of diseases. This is followed by the
 list of disease names.
 ```
-Example:
-```
-disease_names = 1 influenza
-```
+
 ---
 
 **Natural History Parameters**
@@ -383,7 +384,7 @@ and other disease descriptors.
 
 ---
 
-**parameter:** `xxx_natural_history_model`  
+**parameter:** `influenza_natural_history_model`  
 **default value**: `basic`  
 **type:** STRING  
 **definition:**  
@@ -392,18 +393,13 @@ The basic natural history model includes an incubation period and a
 symptomatic period.  The infectious period is assumed to be the same as
 the symptomatic period.
 
-Note: Individual can still be asymptomatic and infectious, as described
+Note: individuals can still be asymptomatic and infectious, as described
 below.
-
-```
-Example:
-```
-influenza_natural_history = basic
 ```
 
 ---
 
-**parameter:** `xxx_days_latent`  
+**parameter:** `influenza_days_latent`  
 **default value**: None  
 **type:** vector CDF  
 **definition:**  
@@ -424,16 +420,17 @@ period of 1 day, and 20% will have an incubation of 2 days.
 
 ---
 
-**parameter:** `xxx_days_infectious`  
+**parameter:** `influenza_days_infectious`  
 **default value**: None  
 **type:** vector CDF  
 **definition:**  
-``
+```
 The distribution of the duration of infectiousness, expressed as a
 cumulative distribution function (CDF).  The first value is the size of
 the CDF and the remaining values are the cumulative probability for each
 day, starting with day 0.
 ```
+
 Example:
 ```
 influenza_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
@@ -441,13 +438,12 @@ influenza_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 This specifies that 30% of infected individuals will be infectious for 3
 days, 40% will be infectious for 4 days, 20% will be infectious for 5
 days, and 10% will be infectious for 6 days.
-
 ```
 
 ---
 
-**parameter:** `xxx_probability_of_symptoms`  
-**default value**: 1.0  
+**parameter:** `influenza_probability_of_symptoms`  
+**default value**: 0.67
 **type:** REAL  
 **definition:**  
 ```
@@ -456,18 +452,20 @@ The probability that an infected person will develop symptoms.
 Note: even if a person does not develop symptoms, they may still be
 infectious, using the same infectious period distribution as symptomatic
 people.
-
 ```
+
 Example:
 ```
 influenza_probability_of_symptoms = 0.67
+
+This means that 67% of individual infected will develop symptoms.
 ```
 
 ---
 
-**parameter:** `xxx_prob_symptoms_age_groups`  
+**parameter:** `influenza_prob_symptoms_age_groups`  
 **default value**: 0
-**type:** vector of real values
+**type:** Vector of real values
 **definition:**
 ```
 The probability that an infected person of a given age group will
@@ -475,12 +473,12 @@ develop symptoms.  If this is set, it overrides the single values
 probability_of_symptoms parameter above.
 ```
 
-**parameter:** `xxx_prob_symptoms_values`
+**parameter:** `influenza_prob_symptoms_values`
 **default value**: 0
-**type:** vector of real values
+**type:** Vector of real values
 **definition:**
 ```
-The probabilities associated with the xxx_prob_symptoms_age_groups.
+The probabilities associated with the influenza_prob_symptoms_age_groups.
 ```
 
 Example:
@@ -497,145 +495,113 @@ purposes only.)
 
 ---
 
-### TRANSMISSION PARAMETERS
+**Transmission Parameters**
 
 ---
 
-**parameter:** `xxx_transmission_mode`
-**default value**: None
-**type:** INT
-**definition:**
+**parameter:** `influenza_transmission_mode`  
+**default value**: `respiratory`  
+**type:** STRING  
+**definition:**  
+```
+FRED defaults to respiratory person-to-person transmission. Vector
+transmission and sexual transmission modes are under dfevelopment, but
+current considered experimental.
 ```
 
+---
+
+**parameter:** `influenza_transmissibility`  
+**default value**: 1  
+**type:** REAL
+**definition:**
+```
+This is a coefficient that modulates the transmissibility of a
+disease. Higher values correspond to higher values for R0.
+```
+
+---
+
+**parameter:** `influenza_asymp_infectivity`  
+**default value**: 0.5
+**type:** REAL  
+**definition:**  
+```
+The relative infectivity of an asymptomatic person, compared to a
+symptomatic person.
+```
+
+---
+
+**Immunity Parameters***
+
+---
+
+**parameter:** `influenza_residual_immunity_age_groups`  
+**default value**: 0  
+**type:** Vector of real values  
+**definition:**
+```
+The age groups that may have different prior immunity.
+```
+
+**parameter:** `influenza_residual_immunity_values`
+**default value**: 0
+**type:** Vector of real values
+**definition:**
+```
+The probability that a person of a given age group will have residual
+(prior) immunity.
 ```
 Example:
 ```
- = respiratory
+influenza_residual_immunity_age_groups = 2 20 120  
+influenza_residual_immunity_value = 2 0.5 0.1
+
+This means that people between o and 20 years old have a 50% chance of
+prior immunity, and those between 20 and 120 years have a 10% chance of
+prior immunity.
+
 ```
 
 ---
 
-**parameter:** `xxx_transmissibility`
-**default value**: None
-**type:** INT
+**parameter:** `influenza_infection_immunity_age_groups`  
+**default value**: 1 120  
+**type:** Vector of real values  
+**definition:**  
+```
+The age groups that may have different probability of immunity as the
+result of infection.
+```
+
+**parameter:** `influenza_infection_immunity_values`
+**default value**: 1 1.0
+**type:** Vector of real values  
 **definition:**
 ```
-
-```
-Example:
-```
- = 1
+The probability that a person of given age group will have immunity as
+the result of infection.
 ```
 
 ---
 
-**parameter:** `xxx_symp_infectivity`
-**default value**: None
-**type:** INT
-**definition:**
+**parameter:** `influenza_immunity_loss_rate`  
+**default value**: 0  
+**type:** REAL  
+**definition:**  
 ```
-
+The rate at which immunity wanes. A value of 0 means permanent
+immunity after infection.
 ```
-Example:
-```
- = 1.0
-```
-
----
-
-**parameter:** `xxx_asymp_infectivity`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 0.5
-```
-
-### IMMUNITY PARAMETERS
-
----
-
-**parameter:** `xxx_residual_immunity_age_groups`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 1 120
-```
-
----
-
-**parameter:** `xxx_residual_immunity_values`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 1 0.0
-```
-
----
-
-**parameter:** `xxx_infection_immunity_age_groups`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 1 120
-```
-
----
-
-**parameter:** `xxx_infection_immunity_values`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 1 1.0
-```
-
----
-
-**parameter:** `xxx_immunity_loss_rate`
-**default value**: None
-**type:** INT
-**definition:**
-```
-
-```
-Example:
-```
- = 0
-```
-
----
 
 **Optional Features**
 
 ```
-xxx_infectivity_threshold = 0.0 
-xxx_symptomaticity_threshold = 0.0 
-xxx_evolution = 0 
-xxx_enable_case_fatality = 0 
+influenza_infectivity_threshold = 0.0 
+influenza_symptomaticity_threshold = 0.0 
+influenza_evolution = 0 
+influenza_enable_case_fatality = 0 
 ```
 ---
 
