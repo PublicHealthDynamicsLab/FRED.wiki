@@ -6,7 +6,6 @@
 **default value:** `240`  
 **type:** INT  
 **definition:**
-
 ```
 
 The number of days in a single simulation run. FRED runs for the given
@@ -22,7 +21,6 @@ stop early if no one is currently infected.)
 **default value:** `2012-01-02`  
 **type:** STRING  
 **definition:**
-
 ```
 
 The value used as the start date for each simulation run. The format is
@@ -37,7 +35,6 @@ YYYY-MM-DD.
 **default value:** `123456`  
 **type:** INT  
 **definition:**
-
 ```
 
 The seed for the random number generator. The seed values for all runs
@@ -59,7 +56,6 @@ The user should not normally have to change the seed value.
 **default value:** `1`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, print information for monitoring system progress to the LOG
@@ -74,7 +70,6 @@ file. Higher values produce more (probably too much) output.
 **default value:** `0`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, print verbose debugging output to stdout. Higher values produce
@@ -89,7 +84,6 @@ more output.
 **default value:** `OUT`  
 **type:** STRING  
 **definition:**
-
 ```
 
 The directory containing the output files. If the string beings with "/"
@@ -106,7 +100,6 @@ the current working directory.
 **default value:** `1`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, information about the size and age distribution for the various
@@ -121,7 +114,6 @@ types of places is printed out in the Log file.
 **default value:** `0`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, the output file includes info on daily incidence by age groups.  You get
@@ -176,7 +168,6 @@ which give the daily counts per 100,000 people in each yearly age group.
 **default value:** `0`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set to 1, the output file contains the daily incidence count by place
@@ -200,7 +191,6 @@ Hosp: number of people infected in hospitals.
 **default value:** `0`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set to 1, the output file contains the mean generation time for all
@@ -219,7 +209,6 @@ The output variable for gneration time is "Tg".
 **default value:** `0 `  
 **type:** INT  
 **definition:**
-
 ```
 
 If set to 1, the output file contains the mean generation time for all
@@ -238,7 +227,6 @@ The output variable for gneration time is "Tg".
 **default value:** `0`  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, the output file contains a daily report of incidence based on
@@ -255,7 +243,6 @@ For example, County_42003 for the incidence of Allegheny County, PA.
 **default value:** 0  
 **type:** INT  
 **definition:**
-
 ```
 
 If set, then a file called infections<n>.txt is created for run <n>.
@@ -281,7 +268,6 @@ The following parameters select the location that FRED simulates.
 **default value:** `2010_ver1_42003`  
 **type:**  STRING  
 **definition:**
-
 ```
 
 The synthetic_population_id parameter is the default determinant of the
@@ -303,7 +289,6 @@ code.
 **default value:** `none`  
 **type:** STRING  
 **definition:**
-
 ```
 
 If set, has highest precedence and overrides city, state and county. See
@@ -329,7 +314,6 @@ fips = 42003
 **default value:** `none`  
 **type:** STRING  
 **definition:**
-
 ```
 
 If set, overrides state and county.  Format is "name state_abbreviation".
@@ -352,7 +336,6 @@ city = Pittsburgh PA
 **default value:** `none`  
 **type:** STRING  
 **definition:**
-
 ```
 
 If set, overrides state.  Format is "name state_abbreviation".  The
@@ -376,7 +359,6 @@ county = Allegheny County, PA
 **type:** STRING  
 **
 definition:**
-
 ```
 
 The state format can be the state name or abbreviation, such as:
@@ -439,8 +421,7 @@ We first list the required parameters:
 **parameter:** `disease_names`  
 **default value:** `1 influenza`  
 **type:** VECTOR OF STRINGS  
-**definition:**  
-
+**definition:**
 ```
 
 The list of diseases to be included in the current FRED simulation.  The
@@ -456,19 +437,18 @@ proportional to the number of diseases.
 
 ---
 
-**Natural History Parameters**
+#### Natural History Parameters
 
-The Natural History parameters describe the distributions for the
-infectious and symptomatic periods, as well as the case fatality rates
-and other disease descriptors.
+Natural History parameters describe the distributions for the infectious
+and symptomatic periods, as well as the case fatality rates and other
+disease descriptors.
 
 ---
 
 **parameter:** `influenza_natural_history_model`  
 **default value:** `basic`  
 **type:** STRING  
-**definition:**  
-
+**definition:**
 ```
 
 The basic natural history model includes a latent period (prior to
@@ -483,8 +463,7 @@ assumed to coincide with the infectious period.
 **parameter:** `influenza_days_latent`  
 **default value:**  `3 0.0 0.8 1.0`  
 **type:** VECTOR CDF  
-**definition:**  
-
+**definition:**
 ```
 
 The distribution of latency duration, expressed as a cumulative
@@ -512,8 +491,7 @@ period of 1 day, and 20% will have an incubation of 2 days.
 **parameter:** `influenza_days_infectious`  
 **default value:** 7   `0.0 0.0 0.0 0.3 0.7 0.9 1.0`  
 **type:** VECTOR CDF  
-**definition:**  
-
+**definition:**
 ```
 
 The distribution of the duration of infectiousness, expressed as a
@@ -542,8 +520,7 @@ days, and 10% will be infectious for 6 days.
 **parameter:** `influenza_probability_of_symptoms`  
 **default value:** `0.67`  
 **type:** REAL  
-**definition:**  
-
+**definition:**
 ```
 
 The probability that an infected person will develop symptoms.
@@ -568,8 +545,7 @@ symptoms.
 **parameter:** `influenza_prob_symptoms_age_groups`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
-**definition:**  
-
+**definition:**
 ```
 
 The probability that an infected person of a given age group will
@@ -582,8 +558,7 @@ probability_of_symptoms parameter above.
 **parameter:** `influenza_prob_symptoms_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
-**definition:**  
-
+**definition:**
 ```
 
 The probabilities associated with the influenza_prob_symptoms_age_groups.
@@ -616,8 +591,7 @@ purposes only.)
 **parameter:** `influenza_transmission_mode`  
 **default value:** `respiratory`  
 **type:** STRING  
-**definition:**  
-
+**definition:**
 ```
 
 
@@ -635,7 +609,6 @@ but are considered experimental.
 **default value:** 1  
 **type:** REAL
 **definition:**
-
 ```
 
 This is a coefficient that modulates the transmissibility of a
@@ -649,8 +622,7 @@ disease. Higher values correspond to higher values for R0.
 **parameter:** `influenza_asymp_infectivity`  
 **default value:** 0.5  
 **type:** REAL  
-**definition:**  
-
+**definition:**
 ```
 
 The relative infectivity of an asymptomatic person, compared to a
@@ -669,10 +641,9 @@ symptomatic person.
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
-
 ```
 
-The age groups that may have different prior immunity.
+A list of age groups that may have different prior immunity.
 
 ```
 
@@ -680,8 +651,7 @@ The age groups that may have different prior immunity.
 **parameter:** `influenza_residual_immunity_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
-**definition:**  
-
+**definition:**
 ```
 
 The probability that a person of a given age group will have residual
@@ -709,12 +679,11 @@ prior immunity.
 **parameter:** `influenza_infection_immunity_age_groups`  
 **default value:** 1 120  
 **type:** VECTOR OF REALS  
-**definition:**  
-
+**definition:**
 ```
 
-The age groups that may have different probability of immunity as the
-result of infection.
+A list of age groups that may have different probability of immunity as
+the result of infection.
 
 ```
 
@@ -722,8 +691,7 @@ result of infection.
 **parameter:** `influenza_infection_immunity_values`  
 **default value:** 1 1.0  
 **type:** VECTOR OF REALS  
-**definition:**  
-
+**definition:**
 ```
 
 The probability that a person of given age group will develop immunity
@@ -737,17 +705,14 @@ after an infection.
 **parameter:** `influenza_immunity_loss_rate`  
 **default value:** 0  
 **type:** REAL  
-**definition:**  
-
+**definition:**
 ```
-
 
 The rate at which a person loses immunity after recovering from
 infection. If greater than 0.0, the number of days of immunity is drawn
-from an exponential distribution with parameter 1 / immunity_loss_rate.
-A value of 0 means permanent immunity after infection.
-
-
+from an exponential distribution with rate parameter immunity_loss_rate,
+giving a mean time of (1/immunity_loss_rate) until loss of immunity.  A
+value of 0 means permanent immunity after infection.
 
 ```
 
