@@ -396,16 +396,38 @@ If set to 0, then the mean US latitude is used.
 **definition:**
 ```                                                                                                          |
 Size of regional grid patches in km.
+
+FRED represents geography as a hierarchy of fixed square grids.  There
+are three layers in the hierarchy, the Global grid, the Regional grid
+and the Neighborhood grid.
+
+The Regional Grid consists of 20km x 20km cells by default. The Regional
+Grid is aligned to the global geo-coordinate system. Cells in the
+Regional Grid store the population count for the cell, along with a
+vector of all persons residing in that cell. The Regional Grid can also
+be used to store climate or other environmental profiles.
+
 ```
 
 ---
 
-**parameter:** `local_patch_size`  
+**parameter:** `neigborhood_patch_size`  
 **default value:** `1.0`  
 **type:** REAL  
 **definition:**
 ```                                                                                                          |
-Size of local patches in km.
+Size of local neighborhood patches in km.
+
+FRED represents geography as a hierarchy of fixed square grids.  There
+are three layers in the hierarchy, the Global grid, the Regional grid
+and the Neighborhood grid.
+
+The Neighborhood grid consists of 1km x 1km cells by default.  These
+cells contain neighborhood units, and store information about the
+preferred schools and workplaces attended by people living with the
+cells. This information is used when agents need to change schools, or
+leave school and start to work.
+
 ```
 
 ---
