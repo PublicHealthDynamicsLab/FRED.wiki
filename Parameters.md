@@ -264,6 +264,58 @@ For further details, see: Infection.cc.
 
 ---
 
+**parameter:** `enable_visualization_layer`  
+**default value:** `0`  
+**type:**  INT  
+**definition:**
+```
+
+If set, create files that contain data for maps and movies. This adds
+additional overhead in runtime, so it is off by default.
+
+
+```
+
+---
+
+**parameter:** `household_visualization_mode`  
+**default value:** `0`  
+**type:**  INT  
+**definition:**
+```
+
+If set to 1, create files containing household level data showing the
+location of each household with residents in each epidemic state, for
+each simulation day.  This data can be used for making maps and movies.
+
+```
+
+---
+
+**parameter:** `census_tract_visualization_mode`  
+**default value:** `0`  
+**type:**  INT  
+**definition:**
+```
+
+If set to 1, create files containing census-tract level data showing the
+counts of residents in each epidemic state, for each simulation day.
+This data can be used for making maps and movies.
+
+```
+
+---
+
+**parameter:** `visualization_grid_size`  
+**default value:** `250`  
+**type:**  INT  
+**definition:**
+```
+Maximum rows or columns in visualization grid.
+```
+
+---
+
 ### Population Selection Parameters
 
 The following parameters select the location that FRED simulates.
