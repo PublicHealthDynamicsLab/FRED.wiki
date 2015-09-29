@@ -375,6 +375,41 @@ state = NY
 
 ---
 
+### Geospatial Parameters
+
+**parameter:** `use_mean_latitude`  
+**default value:** `1`    
+**type:** INT  
+**definition:**
+```                                                                                                          |
+If use_mean_latitude = 1, then the mean latitude in the households file
+is used for the planar projection from (longitude,latitude) to (x,y)
+coordinates.  This is recommended.
+If set to 0, then the mean US latitude is used.
+```
+
+---
+
+**parameter:** `regional_patch_size`  
+**default value:** `20.0`  
+**type:** REAL  
+**definition:**
+```                                                                                                          |
+Size of regional grid patches in km.
+```
+
+---
+
+**parameter:** `local_patch_size`  
+**default value:** `1.0`  
+**type:** REAL  
+**definition:**
+```                                                                                                          |
+Size of local patches in km.
+```
+
+---
+
 ### Place Parameters
 
 ---
