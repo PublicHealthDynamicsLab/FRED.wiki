@@ -164,16 +164,16 @@ revisit its willingness to perform the given behavior. Thus each strategy
 specification includes a frequency parameter that determines how often
 agents make decisions about their willingness to perform the behavior.
 
-#. **Refuse**: Agent is never willing to perform the given behavior.
+1. **Refuse**: Agent is never willing to perform the given behavior.
 
-#. **Accept**: Agent is always willing to perform the given behavior.
+2. **Accept**: Agent is always willing to perform the given behavior.
 
-#. **Flip Behavior**: Agent is assigned a fixed probability *p* of being
+3. **Flip Behavior**: Agent is assigned a fixed probability *p* of being
    willing to perform the given behavior. The agent revisits its
    willingness to perform the behavior according to the frequency
    parameter.
 
-#. **Imitate Prevalence**: The agent is assigned an initial probability
+4. **Imitate Prevalence**: The agent is assigned an initial probability
    *p* of being willing to perform the given behavior. The agent
    revisits its willingness to perform the behavior according to the
    frequency parameter. When reconsidering the decision, the agent
@@ -185,7 +185,7 @@ agents make decisions about their willingness to perform the behavior.
    agent perceives that the prevalence of willingness is 0.75, then it
    adjusts its own probability to be closer to 0.75.
 
-#. **Imitate Consensus:** This strategy is similar to the Imitate
+5. **Imitate Consensus:** This strategy is similar to the Imitate
    Prevalence except that if the weighted estimate of prevalence exceeds
    a threshold, the agent adjusts its probability *p* toward 1;
    otherwise the agent adjusts its probability toward 0. For example,
@@ -194,7 +194,7 @@ agents make decisions about their willingness to perform the behavior.
    the agent becomes more likely to accept the behavior; otherwise the
    agent becomes more likely to refuse the behavior.
 
-#. **Imitate by Count**: This strategy is similar to the Imitate
+6. **Imitate by Count**: This strategy is similar to the Imitate
    Consensus except that if the weighted number of nearby agents exceeds
    a threshold, the agent adjusts its probability *p* toward 1;
    otherwise the agents adjusts its probability toward 0. For example,
@@ -203,21 +203,21 @@ agents make decisions about their willingness to perform the behavior.
    the agent becomes more likely to accept the behavior; otherwise the
    agent becomes more likely to refuse the behavior.
 
-#. **Health Belief Model**: According to the Health Belief Model, people
+7. **Health Belief Model**: According to the Health Belief Model, people
    make health behavior decisions based on several specific
    considerations: susceptibility, severity, benefits, and barriers.
 
-   #. *Perceived Susceptibility* refers to the person's estimate of how
+   a. *Perceived Susceptibility* refers to the person's estimate of how
       likely he or she is to become adversely affected by the disease or
       condition;
 
-   #. *Perceived Severity* refers to the level of adverse consequences
+   b. *Perceived Severity* refers to the level of adverse consequences
       that are perceived to be likely if the person become affected;
 
-   #. *Perceived Benefits* refers to the estimated protective effects of
+   c. *Perceived Benefits* refers to the estimated protective effects of
       the behavior;
 
-   #. *Perceived Barriers* refers to the conditions that may prevent the
+   d. *Perceived Barriers* refers to the conditions that may prevent the
       agent from performing the behavior.
 
 These constructs are clearly specific to the particular health behavior
