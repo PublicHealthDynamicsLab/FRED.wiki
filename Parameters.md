@@ -916,6 +916,108 @@ influenza_enable_case_fatality = 0
 
 ---
 
+**parameter:** `primary_cases_file`  
+**default value:** `$FRED_HOME/input_files/primary_cases_10_on_day_0.txt`  
+**type:** STRING  
+**definition:**
+```
+The location of the file that specifies the schedule of initial seed
+cases for the epidemic.
+```
+
+The primary cases file is a required file giving the number of primary
+infections to introduce for each simulation day.  By default, the file
+specifies how many imported cases are introduced on specifed
+days. Optionally, the file can specify other details of imported cases,
+such as where they should be located.  The format of the file is:
+
+```
+#line_format
+start end attempts [ strain [ prob [ min [ lat lon radius ] ] ] ]
+```
+
+There can be any number of schedule line after the header line. Only
+the first three fields are mandatory. The first two fields give the
+starting and ending day, and the third field specifies the number of
+attempted infections per day. For each specified day we attempt to
+generate new cases by randomly selecting agents (with replacement) and
+infecting them if they are susceptible. Note that the actual number of
+infections may be less than the number of attempts because some selected
+agents may already be infected or may be immune. The process continues
+until the end day indicated on the same line in the file, or until the
+end of the simulation.
+
+The other fields are optional, but if present, must be given in the
+order above. If a location is specified, then all three location fields
+must be present (lat, lon & radius). The radius is specified in
+kilometers. To disable geographic seeding either omit lat, lon and radius
+or give a value for radius that is greater than 40075 or less than zero.
+
+The example below will make 100 seeding attempts of strain 0 on day 0,
+each with attempt probability of 1, requiring a minimum of 100
+transmissions, all selected randomly from people whose households are
+within 100km of the specified point.
+
+```
+#line_format
+0 0 100 0 1 100 40.44181 -80.01278 100
+```
+
+
+**parameter:** `influenza_immunity_loss_rate`  
+**default value:** 0  
+**type:** REAL  
+**definition:**
+```
+```
+
+The following parameters provide additional control of# how imported
+cases are selected from the population:
+
+**parameter:** `seed_by_age`  
+**default value:** 0  
+**type:** INT  
+**definition:**
+```
+If set, imported cases are selected by age.
+```
+
+**parameter:** `seed_age_lower_bound`  
+**default value:** 0  
+**type:** INT  
+**definition:**
+```
+Minimum age for imported cases.
+```
+
+**parameter:** `seed_age_upper_bound`  
+**default value:** 120  
+**type:** INT  
+**definition:**
+```
+Maximum age for imported cases.
+```
+
+**parameter:** `advanced_seeding`  
+**default value:** `exposed`  
+**type:** STRING  
+**definition:**
+```
+The parameter controls how far into their infection trajectory the seeds
+are:
+"exposed" => all seeded infections start on day 0 [ DEFAULT ]
+
+"infectious" => all seeded infections start on first infectious day
+
+"random" => randomly select the day in the infection trajectory with uniform probability
+
+"exposed:<float>;infectious:<float>" =>  user-specified fraction of initially
+exposed/infectious seeds (e.g. "exposed:0.25;infectious:0.75"); must sum to ~1.0 
+
+```
+
+---
+
 ### Vaccine Parameters
 
 ---
