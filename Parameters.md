@@ -963,15 +963,7 @@ within 100km of the specified point.
 0 0 100 0 1 100 40.44181 -80.01278 100
 ```
 
-
-**parameter:** `influenza_immunity_loss_rate`  
-**default value:** 0  
-**type:** REAL  
-**definition:**
-```
-```
-
-The following parameters provide additional control of# how imported
+The following parameters provide additional control of how imported
 cases are selected from the population:
 
 **parameter:** `seed_by_age`  
@@ -1003,16 +995,19 @@ Maximum age for imported cases.
 **type:** STRING  
 **definition:**
 ```
-The parameter controls how far into their infection trajectory the seeds
-are:
+The parameter controls how far into their infection trajectory
+the imported cases are on day 0:
+
 "exposed" => all seeded infections start on day 0 [ DEFAULT ]
 
 "infectious" => all seeded infections start on first infectious day
 
-"random" => randomly select the day in the infection trajectory with uniform probability
+"random" => randomly select the day in the infection trajectory
+            with uniform probability
 
-"exposed:<float>;infectious:<float>" =>  user-specified fraction of initially
-exposed/infectious seeds (e.g. "exposed:0.25;infectious:0.75"); must sum to ~1.0 
+"exposed:<float>;infectious:<float>" =>  user-specified fraction
+      of initially exposed/infectious seeds
+      (e.g. "exposed:0.25;infectious:0.75"); must sum to ~1.0 
 
 ```
 
