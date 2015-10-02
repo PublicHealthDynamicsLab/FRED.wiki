@@ -1021,14 +1021,3 @@ the imported cases are on day 0:
 
 ---
 
-### Isolation Parameters
-
----
-
-### Paid Sick Days Parameters
-
----
-
-### HAZEL Parameters
-
----
