@@ -601,8 +601,8 @@ Matrix of trips per day between hubs.
 
 Each disease requires a set of parameters to describe the
 - name of the disease
-- the natural hitory of the disease
-- ow the disease is transmitted.
+- the natural history of the disease
+- how the disease is transmitted.
 
 The disease parameters generally include the name of the disease as prefix.
 
