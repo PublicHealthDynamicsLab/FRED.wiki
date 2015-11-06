@@ -599,15 +599,12 @@ Matrix of trips per day between hubs.
 
 ### Disease Parameters
 
-Each new disease requires a set of required parameters to describe the
-disease. There are also optional parameters that enable various features
-in FRED.
+Each disease requires a set of parameters to describe the
+- name of the disease
+- the natural hitory of the disease
+- ow the disease is transmitted.
 
-The parameters below include the default parameters for influenza.  To
-define another disease, substitue the other disease name for
-`influenza`.
-
-We first list the required parameters:
+The disease parameters generally include the name of the disease as prefix.
 
 ---
 
@@ -638,7 +635,7 @@ disease descriptors.
 
 ---
 
-**parameter:** `influenza_natural_history_model`  
+**parameter:** `<disease_name>_natural_history_model`  
 **default value:** `basic`  
 **type:** STRING  
 **definition:**
@@ -646,7 +643,7 @@ disease descriptors.
 
 The basic natural history model includes the specifications for the
 distributions for the incubation period, the symptomatic period, the
-latent period, and the infectious period.
+latent period, and the infectious period for the named disease.
 
 The incubation period and symptomatic period can be specified as a
 lognormal distribution (with an optional upper bound), or using an
@@ -664,7 +661,7 @@ class for an example.
 
 ---
 
-**parameter:** `influenza_symptoms_distributions`  
+**parameter:** `<disease_name>_symptoms_distributions`  
 **default value:**  `lognormal`  
 **type:** STRING
 **definition:**
@@ -676,57 +673,78 @@ incubation period and the symptomatic period.  Possible values are
 
 ```
 
-#### Lognormal Symptom Parameters
+---
+
+**Lognormal Symptom Parameters**
 
 ---
 
 If the type is lognormal, then the following parameters are required:
 
+**parameter:** `<disease_name>_incubation_period_median`  
+**parameter:** `<disease_name>_incubation_period_dispersion`  
+**parameter:** `<disease_name>_symptoms_duration_median`  
+**parameter:** `<disease_name>_symptoms_duration_dispersion`  
+**default value:**  NONE  
+**type:** REAL  
+
+**definition:**
 ```
-influenza_incubation_period_median = 1.9
-influenza_incubation_period_dispersion = 1.81
 
-The median and dispersion are typically how incubation periods are
-reported.
-
-They are translated into to the parameters of the lognormal
-distribution using the formulas:
+The median and dispersion are typically how incubation periods and
+symptoms are reported in the literature, e.g. (Lessler, 2009). They are
+translated into to the parameters of the lognormal distribution using
+the formulas:
 
 location = log(median)
 scale = 0.5 * log(dispersion)
 
-We can expect that about 95% of the incubation periods drawn from this
-lognormal distrubition will fall between (median / dispersion) and
-(median * dispersion).
+We can expect that about 95% of the draws from this lognormal
+distribution will fall between (median / dispersion) and (median *
+dispersion).
 
-The following parameter is optional (the default value is 0):
+Examples: (from Lessler, 2009)
 
-influenza_incubation_period_upper_bound = 7
-
-If this parameter is greater than 0, then any draw from the lognormal
-distribution that exceeds the given upper bound will be replaced by a
-random draw between 0.0 and the upper bound.  This feature can help to
-eliminate unrealistically long incubation period.
-
-The following required parameters operate in the same way for the
-symptomatic period:
-
+influenza_incubation_period_median = 1.9
+influenza_incubation_period_dispersion = 1.81
 influenza_symptoms_duration_median = 5.0
 influenza_symptoms_duration_dispersion = 1.5 
 
-These values given an expected range of symptoms lasting between 3 and
-7.5 days.
+These values given an expected incubation period of about 1 to 3.5 days,
+and symptoms lasting about 3 to 7.5 days.
 
-As with the incubation period, an optional upper bound parameter can be
-specified to limit the maximum number of days a person is symptomatic:
+```
 
+---
+
+The following parameters are optional:
+
+**parameter:** `<disease_name>_incubation_period_upper_bound`  
+**parameter:** `<disease_name>_symptoms_duration_median`  
+**parameter:** `<disease_name>_latent_period_upper_bound`  
+**parameter:** `<disease_name>_infectious_duration_median`  
+**default value:**  0  
+**type:** REAL  
+
+**definition:**
+```
+
+If an upper bound is greater than 0, then any draw from the
+corresponding lognormal distribution that exceeds the given upper bound
+will be replaced by a random draw between 0.0 and the upper bound.  This
+feature can help to eliminate unrealistically long natural history
+periods.
+
+Examples:
+
+influenza_incubation_period_upper_bound = 7
 influenza_symptoms_period_upper_bound = 15
 
 ```
 
 ---
 
-**parameter:** `influenza_days_latent`  
+**parameter:** `<disease_name>_days_latent`  
 **default value:**  `3 0.0 0.8 1.0`  
 **type:** VECTOR CDF  
 **definition:**
@@ -741,7 +759,7 @@ starting with day 0.
 
 Example:
 ```
-influenza_days_latent = 3       0.0 0.8 1.0
+<disease_name>_days_latent = 3       0.0 0.8 1.0
 
 This specifies that 80% of infected individuals will have an incubation
 period of 1 day, and 20% will have an incubation of 2 days.
@@ -751,7 +769,7 @@ period of 1 day, and 20% will have an incubation of 2 days.
 
 ---
 
-**parameter:** `influenza_days_infectious`  
+**parameter:** `<disease_name>_days_infectious`  
 **default value:** 7   `0.0 0.0 0.0 0.3 0.7 0.9 1.0`  
 **type:** VECTOR CDF  
 **definition:**
@@ -766,7 +784,7 @@ day, starting with day 0.
 
 Example:
 ```
-influenza_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
+<disease_name>_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 
 This specifies that 30% of infected individuals will be infectious for 3
 days, 40% will be infectious for 4 days, 20% will be infectious for 5
@@ -777,7 +795,7 @@ days, and 10% will be infectious for 6 days.
 
 ---
 
-**parameter:** `influenza_probability_of_symptoms`  
+**parameter:** `<disease_name>_probability_of_symptoms`  
 **default value:** `0.67`  
 **type:** REAL  
 **definition:**
@@ -789,7 +807,7 @@ The probability that an infected person will develop symptoms.
 
 Example:
 ```
-influenza_probability_of_symptoms = 0.67
+<disease_name>_probability_of_symptoms = 0.67
 
 This means that 67% of individual who are infected will develop
 symptoms.
@@ -798,7 +816,7 @@ symptoms.
 
 ---
 
-**parameter:** `influenza_prob_symptoms_age_groups`  
+**parameter:** `<disease_name>_prob_symptoms_age_groups`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -811,13 +829,13 @@ probability_of_symptoms parameter above.
 ```
 
 
-**parameter:** `influenza_prob_symptoms_values`  
+**parameter:** `<disease_name>_prob_symptoms_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
 ```
 
-The probabilities associated with the influenza_prob_symptoms_age_groups.
+The probabilities associated with the <disease_name>_prob_symptoms_age_groups.
 
 ```
 
@@ -826,8 +844,8 @@ Example:
 
 ```
 
-influenza_prob_symptoms_age_group = 2 10 120
-influenza_prob_symptoms_values = 2 0.9 0.5
+<disease_name>_prob_symptoms_age_group = 2 10 120
+<disease_name>_prob_symptoms_values = 2 0.9 0.5
 
 This means that people between 0 and 10 years of age have a 90% chance
 of developing symptoms, and people between 10 and 120 years of age have
@@ -844,7 +862,7 @@ purposes only.)
 
 ---
 
-**parameter:** `influenza_transmission_mode`  
+**parameter:** `<disease_name>_transmission_mode`  
 **default value:** `respiratory`  
 **type:** STRING  
 **definition:**
@@ -861,7 +879,7 @@ but are considered experimental.
 
 ---
 
-**parameter:** `influenza_transmissibility`  
+**parameter:** `<disease_name>_transmissibility`  
 **default value:** 1  
 **type:** REAL
 **definition:**
@@ -875,7 +893,7 @@ disease. Higher values correspond to higher values for R0.
 
 ---
 
-**parameter:** `influenza_asymp_infectivity`  
+**parameter:** `<disease_name>_asymp_infectivity`  
 **default value:** 0.5  
 **type:** REAL  
 **definition:**
@@ -893,7 +911,7 @@ symptomatic person.
 
 ---
 
-**parameter:** `influenza_residual_immunity_age_groups`  
+**parameter:** `<disease_name>_residual_immunity_age_groups`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -904,7 +922,7 @@ A list of age groups that may have different prior immunity.
 ```
 
 
-**parameter:** `influenza_residual_immunity_values`  
+**parameter:** `<disease_name>_residual_immunity_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -919,8 +937,8 @@ Example:
 
 ```
 
-influenza_residual_immunity_age_groups = 2 20 120  
-influenza_residual_immunity_value = 2 0.5 0.1
+<disease_name>_residual_immunity_age_groups = 2 20 120  
+<disease_name>_residual_immunity_value = 2 0.5 0.1
 
 This means that people between o and 20 years old have a 50% chance of
 prior immunity, and those between 20 and 120 years have a 10% chance of
@@ -932,7 +950,7 @@ prior immunity.
 
 ---
 
-**parameter:** `influenza_infection_immunity_age_groups`  
+**parameter:** `<disease_name>_infection_immunity_age_groups`  
 **default value:** 1 120  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -944,7 +962,7 @@ the result of infection.
 ```
 
 
-**parameter:** `influenza_infection_immunity_values`  
+**parameter:** `<disease_name>_infection_immunity_values`  
 **default value:** 1 1.0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -958,7 +976,7 @@ after an infection.
 
 ---
 
-**parameter:** `influenza_immunity_loss_rate`  
+**parameter:** `<disease_name>_immunity_loss_rate`  
 **default value:** 0  
 **type:** REAL  
 **definition:**
@@ -977,10 +995,10 @@ value of 0 means permanent immunity after infection.
 
 
 ```
-influenza_infectivity_threshold = 0.0 
-influenza_symptomaticity_threshold = 0.0 
-influenza_evolution = 0 
-influenza_enable_case_fatality = 0 
+<disease_name>_infectivity_threshold = 0.0 
+<disease_name>_symptomaticity_threshold = 0.0 
+<disease_name>_evolution = 0 
+<disease_name>_enable_case_fatality = 0 
 ```
 
 ---
