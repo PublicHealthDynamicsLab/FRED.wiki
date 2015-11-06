@@ -656,8 +656,73 @@ The latent period and periods period can also be specified as a
 lognormal distribution (with an optional upper bound), as a CDF, or with
 offsets from the symptomatic period.  Examples are given below.
 
+If additional aspects of the natural history are needed, the user can
+define a customized natural history model.  See the HIV_Natural_History
+class for an example.
+
 ```
 
+---
+
+**parameter:** `influenza_symptoms_distributions`  
+**default value:**  `lognormal`  
+**type:** STRING
+**definition:**
+```
+
+This parameter specifies the type of distributions to be used for the
+incubation period and the symptomatic period.  Possible values are
+"lognormal" and "cdf".
+
+```
+
+#### Lognormal Symptom Parameters
+
+---
+
+If the type is lognormal, then the following parameters are required:
+
+```
+influenza_incubation_period_median = 1.9
+influenza_incubation_period_dispersion = 1.81
+
+The median and dispersion are typically how incubation periods are
+reported.
+
+They are translated into to the parameters of the lognormal
+distribution using the formulas:
+
+location = log(median)
+scale = 0.5 * log(dispersion)
+
+We can expect that about 95% of the incubation periods drawn from this
+lognormal distrubition will fall between (median / dispersion) and
+(median * dispersion).
+
+The following parameter is optional (the default value is 0):
+
+influenza_incubation_period_upper_bound = 7
+
+If this parameter is greater than 0, then any draw from the lognormal
+distribution that exceeds the given upper bound will be replaced by a
+random draw between 0.0 and the upper bound.  This feature can help to
+eliminate unrealistically long incubation period.
+
+The following required parameters operate in the same way for the
+symptomatic period:
+
+influenza_symptoms_duration_median = 5.0
+influenza_symptoms_duration_dispersion = 1.5 
+
+These values given an expected range of symptoms lasting between 3 and
+7.5 days.
+
+As with the incubation period, an optional upper bound parameter can be
+specified to limit the maximum number of days a person is symptomatic:
+
+influenza_symptoms_period_upper_bound = 15
+
+```
 
 ---
 
