@@ -644,9 +644,17 @@ disease descriptors.
 **definition:**
 ```
 
-The basic natural history model includes a latent period (prior to
-infectiousness) and an infectious period.  Symptoms, if they occur, are
-assumed to coincide with the infectious period.
+The basic natural history model includes the specifications for the
+distributions for the incubation period, the symptomatic period, the
+latent period, and the infectious period.
+
+The incubation period and symptomatic period can be specified as a
+lognormal distribution (with an optional upper bound), or using an
+explicit cumulative distribution function (CDF).
+
+The latent period and periods period can also be specified as a
+lognormal distribution (with an optional upper bound), as a CDF, or with
+offsets from the symptomatic period.  Examples are given below.
 
 ```
 
