@@ -1015,7 +1015,54 @@ purposes only.)
 
 
 ```
+---
 
+**Levels of Symptoms and Infectiousness**
+
+FRED represents the level of symptoms and the level of infectiousness as
+real numbers between 0 and 1 inclusive.  If a person has symptoms, the
+level of symptoms is 1.0 by default throughout the symptomatic period.
+Likewise, the level of infectiousness is by default through the
+infectious period. These defaults can be modified through the following
+optional parameters:
+
+**parameter:** `<disease_name>_full_symptoms_start`  
+**default value:** 0  
+**type:** REAL  
+**parameter:** `<disease_name>_full_symptoms_end`  
+**default value:** 1  
+**type:** REAL  
+**definition:**
+```
+
+These parameters specify fractions that divide the symptoms period into
+three segments: increasing symptoms, full symptoms and declining
+symptoms.  The level of symptoms increases according to a sigmoid curve
+from 0.0 on the day before symptoms start to 1.0 at the
+full_symptoms_start mark.  The level of symptoms then decreases
+according to a sigmoid curve from 1.0 at the full_symptoms_end mark to
+0.0 on the day after symptoms ends.
+
+```
+
+**parameter:** `<disease_name>_full_infectious_start`  
+**default value:** 0  
+**type:** REAL  
+**parameter:** `<disease_name>_full_infectious_end`  
+**default value:** 1  
+**type:** REAL  
+**definition:**
+```
+
+These parameters specify fractions that divide the infectious period
+into three segments: increasing infectivity, full infectivity and
+declining infectivity.  The level of infectivity increases according to
+a sigmoid curve from 0.0 on the day before infectivity start to 1.0 at
+the full_infectious_start mark.  The level of infectivity then decreases
+according to a sigmoid curve from 1.0 at the full_infectious_end mark to
+0.0 on the day after infectivity ends.
+
+```
 
 ---
 
