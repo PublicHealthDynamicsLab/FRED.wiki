@@ -675,11 +675,12 @@ incubation period and the symptomatic period.  Possible values are
 
 ---
 
-**Lognormal Symptom Parameters**
+**Lognormal Symptoms Parameters**
 
 ---
 
-If the type is lognormal, then the following parameters are required:
+If the symptoms distribution is lognormal, then the following parameters
+are required:
 
 **parameter:** `<disease_name>_incubation_period_median`  
 **parameter:** `<disease_name>_incubation_period_dispersion`  
@@ -691,10 +692,10 @@ If the type is lognormal, then the following parameters are required:
 **definition:**
 ```
 
-The median and dispersion are typically how incubation periods and
-symptoms are reported in the literature, e.g. (Lessler, 2009). They are
-translated into to the parameters of the lognormal distribution using
-the formulas:
+The median and dispersion of the lognormal distribution are typically
+how incubation periods and symptoms are reported in the literature,
+e.g. (Lessler, 2009). They are translated into to the parameters of the
+lognormal distribution using the formulas:
 
 location = log(median)
 scale = 0.5 * log(dispersion)
@@ -717,10 +718,93 @@ and symptoms lasting about 3 to 7.5 days.
 
 ---
 
-The following parameters are optional:
+**parameter:** `<disease_name>_infectious_distributions`  
+**default value:**  NONE  
+**type:** STRING
+**definition:**
+```
+
+This parameter specifies the type of distributions to be used for the
+latent period and the infectious period.  Possible values are
+"offset_from_symptoms", "offset_from_start_of_symptoms", "lognormal" and "cdf".
+
+```
+
+---
+
+**Offset Infectious Period Parameters**
+
+In many cases, it makes sense to link the infectious period to the
+symptoms period, since both symptoms and infectiousness are related to
+the same underlying mechanisms, for example, the person's viral load.
+FRED provides two ways to link infectiousnes to symptoms:
+
+```
+<disease_name>_infectious_distributions = offset_from_symptoms  
+<disease_name>_infectious_distributions = offset_from_start_of_symptoms  
+
+These settings mean that infectiousness begins and ends based on the
+period of a person's symptoms, possible with one or more days offset.
+Offsets are specified with the following required parameters:
+
+<disease_name>_infectious_start_offset = <offset_start>
+<disease_name>_infectious_end_offset = <offset_end>
+
+If offset_from_symptoms, then the infectious period is defined as follows:
+
+infectious_start_date = symptoms_start_date + infectious_start_offset
+infectious_end_date = symptoms_end_date + infectious_end_offset
+
+If offset_from_start_of symptoms, then the infectious period is defined
+as follows:
+
+infectious_start_date = symptoms_start_date + infectious_start_offset
+infectious_end_date = symptoms_start_date + infectious_end_offset
+
+```
+---
+
+**Lognormal Infectious Period Parameters**
+
+Another option is to make the infectious period independent of the
+symptoms.  
+
+```
+<disease_name>_infectious_distributions = lognormal
+```
+
+If the infectous distribution is lognormal, then the following parameters
+are required:
+
+**parameter:** `<disease_name>_latent_period_median`  
+**parameter:** `<disease_name>_latent_period_dispersion`  
+**parameter:** `<disease_name>_infectious_duration_median`  
+**parameter:** `<disease_name>_infectious_duration_dispersion`  
+**default value:**  NONE  
+**type:** REAL  
+
+**definition:**
+```
+
+Like the symptoms distribution parameters, the lognormal infectious
+period parameters are translated into to the parameters of the lognormal
+distribution using the formulas:
+
+location = log(median)
+scale = 0.5 * log(dispersion)
+
+We can expect that about 95% of the draws from this lognormal
+distribution will fall between (median / dispersion) and (median *
+dispersion).
+
+```
+
+---
+
+The following lognormal parameters are optional:
 
 **parameter:** `<disease_name>_incubation_period_upper_bound`  
-**parameter:** `<disease_name>_symptoms_duration_median`  
+**parameter:** `<disease_name>_symptoms_duration_upper_bound`  
 **parameter:** `<disease_name>_latent_period_upper_bound`  
 **parameter:** `<disease_name>_infectious_duration_median`  
 **default value:**  0  
