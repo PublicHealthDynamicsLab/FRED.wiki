@@ -761,6 +761,29 @@ as follows:
 infectious_start_date = symptoms_start_date + infectious_start_offset
 infectious_end_date = symptoms_start_date + infectious_end_offset
 
+Examples:
+
+The following settings would results in each person's infectiousness to
+coincide with the symptomatic period:
+
+influenza_infectious_distributions = offset_from_symptoms
+influenza_infectious_start_offset = 0
+influenza_infectious_end_offset = 0
+
+The following settings would result in each person's infectiousness to
+begin 1 day before symptoms and end 3 days after symptoms start:
+
+influenza_infectious_distributions = offset_from_start_of_symptoms
+influenza_infectious_start_offset = -1
+influenza_infectious_end_offset = 3
+
+The following settings would result in each person's infectiousness to
+begin 1 day before symptoms and end 1 day after symptoms end:
+
+influenza_infectious_distributions = offset_from_symptoms
+influenza_infectious_start_offset = -1
+influenza_infectious_end_offset = 1
+
 ```
 ---
 
