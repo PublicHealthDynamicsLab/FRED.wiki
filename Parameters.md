@@ -677,8 +677,6 @@ incubation period and the symptomatic period.  Possible values are
 
 **Lognormal Symptoms Parameters**
 
----
-
 If the symptoms distribution is lognormal, then the following parameters
 are required:
 
@@ -824,6 +822,8 @@ dispersion).
 
 ---
 
+**Optional Upper Bounds for Lognormal Distributions**
+
 The following lognormal parameters are optional:
 
 **parameter:** `<disease_name>_incubation_period_upper_bound`  
@@ -835,7 +835,6 @@ The following lognormal parameters are optional:
 
 **definition:**
 ```
-
 If an upper bound is greater than 0, then any draw from the
 corresponding lognormal distribution that exceeds the given upper bound
 will be replaced by a random draw between 0.0 and the upper bound.  This
@@ -851,8 +850,61 @@ influenza_symptoms_period_upper_bound = 15
 
 ---
 
+**CDF Symptoms Parameters**
+
+If the symptoms distribution is cdf, then the following parameters
+are required:
+
+**parameter:** `<disease_name>_days_incubating`  
+**default value:**  NONE  
+**type:** VECTOR CDF  
+**definition:**
+```
+
+The distribution of incubation period, expressed as a cumulative
+distribution function (CDF).  The first value is the size of the CDF and
+the remaining values are the cumulative probability for each day,
+starting with day 0.
+
+Example:
+
+<disease_name>_days_incubating = 3       0.0 0.8 1.0
+
+This specifies that 80% of infected individuals will have an incubation
+period of 1 day, and 20% will have an incubation of 2 days.
+
+```
+
+---
+
+**parameter:** `<disease_name>_days_symptomatic`  
+**default value:** NONE  
+**type:** VECTOR CDF  
+**definition:**
+```
+
+The distribution of the duration of symptoms, expressed as a
+cumulative distribution function (CDF).  The first value is the size of
+the CDF and the remaining values are the cumulative probability for each
+day, starting with day 0.
+
+Example:
+
+<disease_name>_days_symptomatic = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
+
+This specifies that 30% of infected individuals will have symptoms for 3
+days, 40% will have symptoms for 4 days, 20% will have symptoms for 5
+days, and 10% will have symptoms for 6 days.
+
+```
+
+---
+
+If the infectious distribution is cdf, then the following parameters
+are required:
+
 **parameter:** `<disease_name>_days_latent`  
-**default value:**  `3 0.0 0.8 1.0`  
+**default value:**  NONE  
 **type:** VECTOR CDF  
 **definition:**
 ```
@@ -862,22 +914,19 @@ distribution function (CDF).  The first value is the size of the CDF and
 the remaining values are the cumulative probability for each day,
 starting with day 0.
 
-```
-
 Example:
-```
+
 <disease_name>_days_latent = 3       0.0 0.8 1.0
 
-This specifies that 80% of infected individuals will have an incubation
-period of 1 day, and 20% will have an incubation of 2 days.
+This specifies that 80% of infected individuals will have a latency
+period of 1 day, and 20% will have an latency of 2 days.
 
 ```
-
 
 ---
 
 **parameter:** `<disease_name>_days_infectious`  
-**default value:** 7   `0.0 0.0 0.0 0.3 0.7 0.9 1.0`  
+**default value:** NONE  
 **type:** VECTOR CDF  
 **definition:**
 ```
@@ -887,10 +936,8 @@ cumulative distribution function (CDF).  The first value is the size of
 the CDF and the remaining values are the cumulative probability for each
 day, starting with day 0.
 
-```
-
 Example:
-```
+
 <disease_name>_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 
 This specifies that 30% of infected individuals will be infectious for 3
@@ -899,8 +946,15 @@ days, and 10% will be infectious for 6 days.
 
 ```
 
-
 ---
+
+**Probability of Showing Symptoms**
+
+Regardless of the type of symptoms distribution specified above, each
+infected person will be assigned a non-zero level of symptoms with a
+probability given by the following parameter. That is, a person may have
+a symptomatic period of 1 or more days, but still show no symptoms
+during that period of time.
 
 **parameter:** `<disease_name>_probability_of_symptoms`  
 **default value:** `0.67`  
@@ -910,10 +964,8 @@ days, and 10% will be infectious for 6 days.
 
 The probability that an infected person will develop symptoms.
 
-```
-
 Example:
-```
+
 <disease_name>_probability_of_symptoms = 0.67
 
 This means that 67% of individual who are infected will develop
@@ -922,6 +974,8 @@ symptoms.
 ```
 
 ---
+
+Probability of symptoms can optionally be assigned by age group:
 
 **parameter:** `<disease_name>_prob_symptoms_age_groups`  
 **default value:** 0  
