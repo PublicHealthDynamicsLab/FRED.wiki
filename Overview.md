@@ -46,15 +46,15 @@ US averages for 2010, but may be overrideen by user-defined values.
 
 ### Health
 
-Each agent maintains a list of its current infections, if any. Each
-infection follows a condition-specific natural history (e.g., incubation
-and latent periods, infectious period, symptomatic period, as well as
-level of infectiousness and symptoms) as specified via input
-parameters. Each onfection is also associated with the date of
-infection, the identity of the infector agent, the place of infection,
-and other details. An agent's health information also includes immunity
-status, treatment status, susceptibility, current symptom levels, and
-how many others have been infected by this agent.
+Each agent maintains a list of its current health conditions and
+infections, if any. Each condition follows a condition-specific natural
+history (e.g., incubation and latent periods, infectious period,
+symptomatic period, as well as level of infectiousness and symptoms) as
+specified via input parameters. Each infection is also associated with
+the date of infection, the identity of the infector agent, the place of
+infection, and other details. An agent's health information also
+includes immunity status, treatment status, susceptibility, current
+symptom levels, and how many others have been infected by this agent.
 
 ---
 
