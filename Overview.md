@@ -14,10 +14,10 @@ health-related behaviors (e.g., probability of getting a vaccine or
 staying home when sick).  During each simulated day, agents interact
 with the other agents who share the same daily activity locations.  If
 an infectious agent interacts with a susceptible agent, there is a
-possibility of transmitting a disease from the infected agent to the
+possibility of transmitting a condition from the infected agent to the
 susceptible agent.  FRED simulates the population of agents during a
 specified period of time, ranging from several months to several years,
-and tracks the spread of disease among the population. Since each
+and tracks the spread of condition among the population. Since each
 infection event is recorded, it is possible to analyze the course of an
 infection through the population and to evaluate several possible
 control measures.
@@ -47,7 +47,7 @@ US averages for 2010, but may be overrideen by user-defined values.
 ### Health
 
 Each agent maintains a list of its current infections, if any. Each
-infection follows a disease-specific natural history (e.g., incubation
+infection follows a condition-specific natural history (e.g., incubation
 and latent periods, infectious period, symptomatic period, as well as
 level of infectiousness and symptoms) as specified via input
 parameters. Each onfection is also associated with the date of
@@ -208,7 +208,7 @@ agents make decisions about their willingness to perform the behavior.
    considerations: susceptibility, severity, benefits, and barriers.
 
    a. *Perceived Susceptibility* refers to the person's estimate of how
-      likely he or she is to become adversely affected by the disease or
+      likely he or she is to become adversely affected by the condition or
       condition;
 
    b. *Perceived Severity* refers to the level of adverse consequences
@@ -280,15 +280,15 @@ breaks, and possibly due to school closure policies.
 ---
 ---
 
-## Disease Model
+## Condition Model
 
-FRED supports multiple diseases circulating in the same population.
-Each disease has separate parameters specifying natural history (e.g.,
+FRED supports multiple conditions circulating in the same population.
+Each condition has separate parameters specifying natural history (e.g.,
 latent period, infectious period, symptomatic period, case fatality
 rate, etc.) and its transmission paremeters.
 
-Each disease has an associated Epidemic object that keeps track of
-population level statistics associated with the disease, such as the
+Each condition has an associated Epidemic object that keeps track of
+population level statistics associated with the condition, such as the
 number of agents that are susceptible, exposed, infectious and
 recovered. The Epidemic object prints out the daily reports to the
 output file.
@@ -383,7 +383,7 @@ multiple doses and be restricted by age. It is also possible to model
 varied vaccines schedules by day. Prioritization by age groups, or by
 ACIP recommendation is available with the capability to vaccinate only
 the priority group. Currently, each vaccine can only be applied to one
-disease.
+condition.
 
 Vaccines in FRED are currently modeled as so-called "all or nothing"
 vaccines. Each vaccine is given an age-specific efficacy and efficacy
@@ -391,10 +391,10 @@ delay. When an agent takes a vaccine, there is a random draw to
 determine whether the vaccine will be efficacious for that agent. If it
 is not, then the vaccine has no effect until another vaccine or dose is
 administered. If the vaccine dose is efficacious, then the agent will
-become immune to the disease after the specified efficacy delay. As in
+become immune to the condition after the specified efficacy delay. As in
 real life, the agent has no knowledge as to whether their dose of
 vaccine was efficacious, and so if they are exposed after a failed
-vaccine or during the delay period, they may get sick from the disease.
+vaccine or during the delay period, they may get sick from the condition.
 
 FRED currently implements mass vaccination strategies.  At the beginning
 of the simulation, a set of queues is set up based on prioritization of

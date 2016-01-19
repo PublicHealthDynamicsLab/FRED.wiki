@@ -25,7 +25,7 @@ are specified with lines of the form:
 For example:
 
      days = 100
-     diseases = 1
+     fips = 42003
 
 Other parameter formats will be described in the **Parameters** section.
 

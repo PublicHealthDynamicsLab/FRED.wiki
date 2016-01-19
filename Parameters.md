@@ -246,7 +246,7 @@ For example, County_42003 for the incidence of Allegheny County, PA.
 ```
 
 If set, then a file called infections<n>.txt is created for run <n>.
-This file contains one line per disease transmission event, showing the
+This file contains one line per transmission event, showing the
 id of the infector, the infectee, and various other information.  The
 format for the infections file is:
 
@@ -597,29 +597,29 @@ Matrix of trips per day between hubs.
 
 ---
 
-### Disease Parameters
+### Condition Parameters
 
-Each disease requires a set of parameters to describe the
-- name of the disease
-- the natural history of the disease
-- how the disease is transmitted.
+Each condition requires a set of parameters to describe the
+- name of the condition
+- the natural history of the condition
+- how the condition is transmitted.
 
-The disease parameters generally include the name of the disease as prefix.
+The condition parameters generally include the name of the condition as prefix.
 
 ---
 
-**parameter:** `disease_names`  
+**parameter:** `condition_names`  
 **default value:** `1 influenza`  
 **type:** VECTOR OF STRINGS  
 **definition:**
 ```
 
-The list of diseases to be included in the current FRED simulation.  The
-first value indicates the number of diseases. This is followed by the
-list of disease names.
+The list of conditions to be included in the current FRED simulation.  The
+first value indicates the number of conditions. This is followed by the
+list of condition names.
 
-Any number of diseases is allowed.  Runtime and memory required is
-proportional to the number of diseases.
+Any number of conditions is allowed.  Runtime and memory required is
+proportional to the number of conditions.
 
 
 ```
@@ -631,11 +631,11 @@ proportional to the number of diseases.
 
 Natural History parameters describe the distributions for the infectious
 and symptomatic periods, as well as the case fatality rates and other
-disease descriptors.
+condition descriptors.
 
 ---
 
-**parameter:** `<disease_name>_natural_history_model`  
+**parameter:** `<condition_name>_natural_history_model`  
 **default value:** `basic`  
 **type:** STRING  
 **definition:**
@@ -643,7 +643,7 @@ disease descriptors.
 
 The basic natural history model includes the specifications for the
 distributions for the incubation period, the symptomatic period, the
-latent period, and the infectious period for the named disease.
+latent period, and the infectious period for the named condition.
 
 The incubation period and symptomatic period can be specified as a
 lognormal distribution (with an optional upper bound), or using an
@@ -661,7 +661,7 @@ class for an example.
 
 ---
 
-**parameter:** `<disease_name>_symptoms_distributions`  
+**parameter:** `<condition_name>_symptoms_distributions`  
 **default value:**  `lognormal`  
 **type:** STRING
 **definition:**
@@ -680,10 +680,10 @@ incubation period and the symptomatic period.  Possible values are
 If the symptoms distribution is lognormal, then the following parameters
 are required:
 
-**parameter:** `<disease_name>_incubation_period_median`  
-**parameter:** `<disease_name>_incubation_period_dispersion`  
-**parameter:** `<disease_name>_symptoms_duration_median`  
-**parameter:** `<disease_name>_symptoms_duration_dispersion`  
+**parameter:** `<condition_name>_incubation_period_median`  
+**parameter:** `<condition_name>_incubation_period_dispersion`  
+**parameter:** `<condition_name>_symptoms_duration_median`  
+**parameter:** `<condition_name>_symptoms_duration_dispersion`  
 **default value:**  NONE  
 **type:** REAL  
 
@@ -716,7 +716,7 @@ and symptoms lasting about 3 to 7.5 days.
 
 ---
 
-**parameter:** `<disease_name>_infectious_distributions`  
+**parameter:** `<condition_name>_infectious_distributions`  
 **default value:**  NONE  
 **type:** STRING
 **definition:**
@@ -738,15 +738,15 @@ the same underlying mechanisms, for example, the person's viral load.
 FRED provides two ways to link infectiousnes to symptoms:
 
 ```
-<disease_name>_infectious_distributions = offset_from_symptoms  
-<disease_name>_infectious_distributions = offset_from_start_of_symptoms  
+<condition_name>_infectious_distributions = offset_from_symptoms  
+<condition_name>_infectious_distributions = offset_from_start_of_symptoms  
 
 These settings mean that infectiousness begins and ends based on the
 period of a person's symptoms, possible with one or more days offset.
 Offsets are specified with the following required parameters:
 
-<disease_name>_infectious_start_offset = <offset_start>
-<disease_name>_infectious_end_offset = <offset_end>
+<condition_name>_infectious_start_offset = <offset_start>
+<condition_name>_infectious_end_offset = <offset_end>
 
 If offset_from_symptoms, then the infectious period is defined as follows:
 
@@ -791,16 +791,16 @@ Another option is to make the infectious period independent of the
 symptoms.  
 
 ```
-<disease_name>_infectious_distributions = lognormal
+<condition_name>_infectious_distributions = lognormal
 ```
 
 If the infectous distribution is lognormal, then the following parameters
 are required:
 
-**parameter:** `<disease_name>_latent_period_median`  
-**parameter:** `<disease_name>_latent_period_dispersion`  
-**parameter:** `<disease_name>_infectious_duration_median`  
-**parameter:** `<disease_name>_infectious_duration_dispersion`  
+**parameter:** `<condition_name>_latent_period_median`  
+**parameter:** `<condition_name>_latent_period_dispersion`  
+**parameter:** `<condition_name>_infectious_duration_median`  
+**parameter:** `<condition_name>_infectious_duration_dispersion`  
 **default value:**  NONE  
 **type:** REAL  
 
@@ -826,10 +826,10 @@ dispersion).
 
 The following lognormal parameters are optional:
 
-**parameter:** `<disease_name>_incubation_period_upper_bound`  
-**parameter:** `<disease_name>_symptoms_duration_upper_bound`  
-**parameter:** `<disease_name>_latent_period_upper_bound`  
-**parameter:** `<disease_name>_infectious_duration_median`  
+**parameter:** `<condition_name>_incubation_period_upper_bound`  
+**parameter:** `<condition_name>_symptoms_duration_upper_bound`  
+**parameter:** `<condition_name>_latent_period_upper_bound`  
+**parameter:** `<condition_name>_infectious_duration_median`  
 **default value:**  0  
 **type:** REAL  
 
@@ -855,7 +855,7 @@ influenza_symptoms_period_upper_bound = 15
 If the symptoms distribution is cdf, then the following parameters
 are required:
 
-**parameter:** `<disease_name>_days_incubating`  
+**parameter:** `<condition_name>_days_incubating`  
 **default value:**  NONE  
 **type:** VECTOR CDF  
 **definition:**
@@ -868,7 +868,7 @@ starting with day 0.
 
 Example:
 
-<disease_name>_days_incubating = 3       0.0 0.8 1.0
+<condition_name>_days_incubating = 3       0.0 0.8 1.0
 
 This specifies that 80% of infected individuals will have an incubation
 period of 1 day, and 20% will have an incubation of 2 days.
@@ -877,7 +877,7 @@ period of 1 day, and 20% will have an incubation of 2 days.
 
 ---
 
-**parameter:** `<disease_name>_days_symptomatic`  
+**parameter:** `<condition_name>_days_symptomatic`  
 **default value:** NONE  
 **type:** VECTOR CDF  
 **definition:**
@@ -890,7 +890,7 @@ day, starting with day 0.
 
 Example:
 
-<disease_name>_days_symptomatic = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
+<condition_name>_days_symptomatic = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 
 This specifies that 30% of infected individuals will have symptoms for 3
 days, 40% will have symptoms for 4 days, 20% will have symptoms for 5
@@ -903,7 +903,7 @@ days, and 10% will have symptoms for 6 days.
 If the infectious distribution is cdf, then the following parameters
 are required:
 
-**parameter:** `<disease_name>_days_latent`  
+**parameter:** `<condition_name>_days_latent`  
 **default value:**  NONE  
 **type:** VECTOR CDF  
 **definition:**
@@ -916,7 +916,7 @@ starting with day 0.
 
 Example:
 
-<disease_name>_days_latent = 3       0.0 0.8 1.0
+<condition_name>_days_latent = 3       0.0 0.8 1.0
 
 This specifies that 80% of infected individuals will have a latency
 period of 1 day, and 20% will have an latency of 2 days.
@@ -925,7 +925,7 @@ period of 1 day, and 20% will have an latency of 2 days.
 
 ---
 
-**parameter:** `<disease_name>_days_infectious`  
+**parameter:** `<condition_name>_days_infectious`  
 **default value:** NONE  
 **type:** VECTOR CDF  
 **definition:**
@@ -938,7 +938,7 @@ day, starting with day 0.
 
 Example:
 
-<disease_name>_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
+<condition_name>_days_infectious = 7   0.0 0.0 0.0 0.3 0.7 0.9 1.0
 
 This specifies that 30% of infected individuals will be infectious for 3
 days, 40% will be infectious for 4 days, 20% will be infectious for 5
@@ -956,7 +956,7 @@ probability given by the following parameter. That is, a person may have
 a symptomatic period of 1 or more days, but still show no symptoms
 during that period of time.
 
-**parameter:** `<disease_name>_probability_of_symptoms`  
+**parameter:** `<condition_name>_probability_of_symptoms`  
 **default value:** `0.67`  
 **type:** REAL  
 **definition:**
@@ -966,7 +966,7 @@ The probability that an infected person will develop symptoms.
 
 Example:
 
-<disease_name>_probability_of_symptoms = 0.67
+<condition_name>_probability_of_symptoms = 0.67
 
 This means that 67% of individual who are infected will develop
 symptoms.
@@ -977,7 +977,7 @@ symptoms.
 
 Probability of symptoms can optionally be assigned by age group:
 
-**parameter:** `<disease_name>_prob_symptoms_age_groups`  
+**parameter:** `<condition_name>_prob_symptoms_age_groups`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -990,13 +990,13 @@ probability_of_symptoms parameter above.
 ```
 
 
-**parameter:** `<disease_name>_prob_symptoms_values`  
+**parameter:** `<condition_name>_prob_symptoms_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
 ```
 
-The probabilities associated with the <disease_name>_prob_symptoms_age_groups.
+The probabilities associated with the <condition_name>_prob_symptoms_age_groups.
 
 ```
 
@@ -1005,8 +1005,8 @@ Example:
 
 ```
 
-<disease_name>_prob_symptoms_age_group = 2 10 120
-<disease_name>_prob_symptoms_values = 2 0.9 0.5
+<condition_name>_prob_symptoms_age_group = 2 10 120
+<condition_name>_prob_symptoms_values = 2 0.9 0.5
 
 This means that people between 0 and 10 years of age have a 90% chance
 of developing symptoms, and people between 10 and 120 years of age have
@@ -1026,10 +1026,10 @@ Likewise, the level of infectiousness is by default through the
 infectious period. These defaults can be modified through the following
 optional parameters:
 
-**parameter:** `<disease_name>_full_symptoms_start`  
+**parameter:** `<condition_name>_full_symptoms_start`  
 **default value:** 0  
 **type:** REAL  
-**parameter:** `<disease_name>_full_symptoms_end`  
+**parameter:** `<condition_name>_full_symptoms_end`  
 **default value:** 1  
 **type:** REAL  
 **definition:**
@@ -1045,10 +1045,10 @@ according to a sigmoid curve from 1.0 at the full_symptoms_end mark to
 
 ```
 
-**parameter:** `<disease_name>_full_infectious_start`  
+**parameter:** `<condition_name>_full_infectious_start`  
 **default value:** 0  
 **type:** REAL  
-**parameter:** `<disease_name>_full_infectious_end`  
+**parameter:** `<condition_name>_full_infectious_end`  
 **default value:** 1  
 **type:** REAL  
 **definition:**
@@ -1070,7 +1070,7 @@ according to a sigmoid curve from 1.0 at the full_infectious_end mark to
 
 ---
 
-**parameter:** `<disease_name>_transmission_mode`  
+**parameter:** `<condition_name>_transmission_mode`  
 **default value:** `respiratory`  
 **type:** STRING  
 **definition:**
@@ -1087,21 +1087,21 @@ but are considered experimental.
 
 ---
 
-**parameter:** `<disease_name>_transmissibility`  
+**parameter:** `<condition_name>_transmissibility`  
 **default value:** 1  
 **type:** REAL
 **definition:**
 ```
 
 This is a coefficient that modulates the transmissibility of a
-disease. Higher values correspond to higher values for R0.
+condition. Higher values correspond to higher values for R0.
 
 ```
 
 
 ---
 
-**parameter:** `<disease_name>_asymp_infectivity`  
+**parameter:** `<condition_name>_asymp_infectivity`  
 **default value:** 0.5  
 **type:** REAL  
 **definition:**
@@ -1119,7 +1119,7 @@ symptomatic person.
 
 ---
 
-**parameter:** `<disease_name>_residual_immunity_age_groups`  
+**parameter:** `<condition_name>_residual_immunity_age_groups`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -1130,7 +1130,7 @@ A list of age groups that may have different prior immunity.
 ```
 
 
-**parameter:** `<disease_name>_residual_immunity_values`  
+**parameter:** `<condition_name>_residual_immunity_values`  
 **default value:** 0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -1145,8 +1145,8 @@ Example:
 
 ```
 
-<disease_name>_residual_immunity_age_groups = 2 20 120  
-<disease_name>_residual_immunity_value = 2 0.5 0.1
+<condition_name>_residual_immunity_age_groups = 2 20 120  
+<condition_name>_residual_immunity_value = 2 0.5 0.1
 
 This means that people between o and 20 years old have a 50% chance of
 prior immunity, and those between 20 and 120 years have a 10% chance of
@@ -1158,7 +1158,7 @@ prior immunity.
 
 ---
 
-**parameter:** `<disease_name>_infection_immunity_age_groups`  
+**parameter:** `<condition_name>_infection_immunity_age_groups`  
 **default value:** 1 120  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -1170,7 +1170,7 @@ the result of infection.
 ```
 
 
-**parameter:** `<disease_name>_infection_immunity_values`  
+**parameter:** `<condition_name>_infection_immunity_values`  
 **default value:** 1 1.0  
 **type:** VECTOR OF REALS  
 **definition:**
@@ -1184,7 +1184,7 @@ after an infection.
 
 ---
 
-**parameter:** `<disease_name>_immunity_loss_rate`  
+**parameter:** `<condition_name>_immunity_loss_rate`  
 **default value:** 0  
 **type:** REAL  
 **definition:**
@@ -1199,14 +1199,14 @@ value of 0 means permanent immunity after infection.
 ```
 
 
-#### Optional Disease Parameters
+#### Optional Condition Parameters
 
 
 ```
-<disease_name>_infectivity_threshold = 0.0 
-<disease_name>_symptomaticity_threshold = 0.0 
-<disease_name>_evolution = 0 
-<disease_name>_enable_case_fatality = 0 
+<condition_name>_infectivity_threshold = 0.0 
+<condition_name>_symptomaticity_threshold = 0.0 
+<condition_name>_evolution = 0 
+<condition_name>_enable_case_fatality = 0 
 ```
 
 ---

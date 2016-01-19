@@ -32,7 +32,7 @@
   - [[Output Control|Parameters#output-control-parameters]]
   - [[Population Selection|Parameters#population-selection-parameters]]
   - [[Travel|Parameters#travel-parameters]]
-  - [[Disease|Parameters#disease-parameters]]
+  - [[Condition|Parameters#condition-parameters]]
     - [[Natural History|Parameters#natural-history-parameters]]
     - [[Transmission|Parameters#transmission-parameters]]
     - [[Immunity|Parameters#immunity-parameters]]
