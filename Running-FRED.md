@@ -8,7 +8,7 @@ FRED is usually run via the command line. (There are some experimental web inter
 
 FRED begin each run by reading in two plain-text **parameter files** that provide values that control the simulation:
 
-`FRED/input_files/defaults` contains the default values of all
+`FRED/data/defaults` contains the default values of all
 defined run-time parameters. This file should not be modified.
 
 The second file (usually called `params`) contains any parameter values
@@ -64,7 +64,7 @@ Use a text editor to create a `params` file that contains the lines:
 
 These parameters tell FRED to simulate an influenza epidemic in
 Jefferson County, PA (with FIPS code 42065) for 100 days.  All other
-parameters will be read from `FRED/input_files/defaults`
+parameters will be read from `FRED/data/defaults`
 
 To run FRED, use the command
 
@@ -148,7 +148,6 @@ Some important fred commands are:
      fred_calibrate
      fred_get_fips
      fred_make_params
-     fred_make_qsub
      fred_make_tasks
      fred_make_rt
      fred_rt
@@ -304,7 +303,7 @@ FRED took 1.110621 seconds
 `fred_find` shows the location of the directory containing the data for the job:
 ```
 % fred_find -k test
-/Users/gref/FRED/RESULTS/JOB/6096
+~/FRED/RESULTS/JOB/6096
 ```
 
 ---
