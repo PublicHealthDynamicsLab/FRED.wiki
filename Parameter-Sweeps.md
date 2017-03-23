@@ -41,11 +41,11 @@ of epidemic sizes. We could use:
 ##################################################
 Baseline Parameter File: params.base
 Sweep Parameters:
-Name: R0 Min: 1.0 Max: 2.5 Inc: 0.5 Format: %0.1f
+Name: INF.R0 Min: 1.0 Max: 2.5 Inc: 0.5 Format: %0.1f
 ##################################################
 ```
 
-This specifies that R0 should be assigned the four values 1.0, 1.5, 2.0 and 2.5.
+This specifies that INF.R0 (the transmissibility associated with the built-in influenza model INF) should be assigned the four values 1.0, 1.5, 2.0 and 2.5.
 
 There can be as many sweep parameters as needed.  One job will be
 created for each combination of values for all sweep parameters.
@@ -64,15 +64,15 @@ param file includes the values of the sweep variables in that file.
 
 ```
 % ls PARAMDIR
-params.R0=1.0
-params.R0=1.5
-params.R0=2.0
-params.R0=2.5
+params.INF.R0=1.0
+params.INF.R0=1.5
+params.INF.R0=2.0
+params.INF.R0=2.5
 
-% cat PARAMDIR/params.R0=2.5
+% cat PARAMDIR/params.INF.R0=2.5
 fips = 42065
 days = 100
-R0 = 2.5
+INF.R0 = 2.5
 ```
 
 ### Sample Configuration File
@@ -101,7 +101,7 @@ Sweep Parameters:
 # the following reads in a file of values, one per line
 # name: test file: my_test_values.txt
 #
-name: R0 min: 1.0 max: 2.5 inc: 0.5  format: %0.1f
+name: INF.R0 min: 1.0 max: 2.5 inc: 0.5  format: %0.1f
 name: fips values: [42003, 42065]
 ```
 
@@ -119,25 +119,25 @@ For example:
 % fred_make_tasks -n 10
 
 % cat tasks
-TASKDIR/task.R0=1.0 > TASKDIR/task.R0=1.0.out
-TASKDIR/task.R0=1.5 > TASKDIR/task.R0=1.5.out
-TASKDIR/task.R0=2.0 > TASKDIR/task.R0=2.0.out
-TASKDIR/task.R0=2.5 > TASKDIR/task.R0=2.5.out
+TASKDIR/task.INF.R0=1.0 > TASKDIR/task.INF.R0=1.0.out
+TASKDIR/task.INF.R0=1.5 > TASKDIR/task.INF.R0=1.5.out
+TASKDIR/task.INF.R0=2.0 > TASKDIR/task.INF.R0=2.0.out
+TASKDIR/task.INF.R0=2.5 > TASKDIR/task.INF.R0=2.5.out
 
-% cat TASKDIR/task.R0=2.0
+% cat TASKDIR/task.INF.R0=2.0
 #!/bin/csh -f
-echo -n "task.R0=2.0 STARTED "
+echo -n "task.INF.R0=2.0 STARTED "
 date
-fred_delete -f -k R0=2.0
-fred_job -k R0=2.0 -p PARAMDIR/params.R0=2.0 -n 10  -m 1
+fred_delete -f -k INF.R0=2.0
+fred_job -k INF.R0=2.0 -p PARAMDIR/params.INF.R0=2.0 -n 10  -m 1
 if ( -e collect_task_data ) then
-./collect_task_data R0=2.0
+./collect_task_data INF.R0=2.0
 endif
-echo -n "task.R0=2.0 FINISHED "
+echo -n "task.INF.R0=2.0 FINISHED "
 date
 ```
 
-**Note:** The jobs created by `fred_make_tasks`are assigned keys consisting of the concatenation of the sweep parameter values used in that job. For example, in task.R0=2.0 above, the key for the FRED job is "R0=2.0". 
+**Note:** The jobs created by `fred_make_tasks`are assigned keys consisting of the concatenation of the sweep parameter values used in that job. For example, in task.INF.R0=2.0 above, the key for the FRED job is "INF.R0=2.0". 
 
 ### Running the Tasks
 
@@ -157,7 +157,7 @@ When all the jobs are complete, we can use `fred_plot` to compare the
 outputs of the jobs.
 
 ```
-% fred_plot –v C –b -n -w -X 10 –t "Comparing Epidemics" -k R0=1.0 -k R0=1.5 -k R0=2.0 -k R0=2.5
+% fred_plot –v C –b -n -w -X 10 –t "Comparing Epidemics" -k INF.R0=1.0 -k INF.R0=1.5 -k INF.R0=2.0 -k INF.R0=2.5
 ```
 
 [[images/plot-sweep.png]]
