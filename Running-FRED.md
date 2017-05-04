@@ -6,7 +6,7 @@ FRED is usually run via the command line. (There are some experimental web inter
 
 ### Parameter Files
 
-FRED begin each run by reading in two plain-text **parameter files** that provide values that control the simulation:
+FRED begins each run by reading in two plain-text **parameter files** that provide values that control the simulation:
 
 `FRED/data/defaults` contains the default values of all
 defined run-time parameters. This file should not be modified.
