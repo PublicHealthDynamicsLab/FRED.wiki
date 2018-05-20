@@ -1,4 +1,4 @@
-FRED is released under the BSD 3-Clause ("BSD New" or "BSD Simplified")
+FRED Version 2 is released under the BSD 3-Clause ("BSD New" or "BSD Simplified")
 license:
 
 Copyright (c) 2010-2015, University of Pittsburgh, John Grefenstette,
