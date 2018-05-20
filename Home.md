@@ -3,6 +3,8 @@
 
 Note: This documentation refers to FRED Version 2.  It does not apply to the version available on the FRED Web interface.
 
+Documentation for the FRED Web version is coming soon.
+
 ***
 
 
