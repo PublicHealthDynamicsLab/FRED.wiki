@@ -125,8 +125,8 @@ described above, go to the FRED directory and compile the system:
     % make 
 ````
 
-To check your installation of FRED, run the regression test script. If
-there are no error messages, your installation is complete. A successful
+If you are running FRED on MacOS, you may be able to confirm that your installation of FRED is working correctly using the regression test script. Run the regression test script. If
+there are no error messages, your installation is complete. (If there are error messages, this does not mean something has gone amiss with your installation; the regression test only checks if your code can run a FRED simulation and that the results match those given by an identical simulation run on our machine, yours may differ simply because your C++ compiler uses a different random number generator!)   A successful
 test looks like:
 
 ```
